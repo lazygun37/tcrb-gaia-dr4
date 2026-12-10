@@ -1,0 +1,280 @@
+{
+ "n_epochs_rvs": 89,
+ "n_rv_from_orbit": 2,
+ "n_pixels": 126,
+ "only_ca": false,
+ "ca_half_nm": 1.0,
+ "mask_pni": true,
+ "min_depth": 0.03,
+ "depth_scale_range_5_95": [
+  0.944,
+  1.077
+ ],
+ "depth_scale_median_err": 0.014415108077705657,
+ "fits": [
+  {
+   "tag": "bb_E0.10",
+   "label": "Baseline: giant family (free colour) + blackbody + nebular + lines",
+   "f_kind": "sed_846_870",
+   "n": 83,
+   "f_hot_G_median": 0.20719828119317554,
+   "f_rvs_mean": 0.06403535220816695,
+   "f_rvs_range": [
+    0.04703664602041728,
+    0.0879670830574104
+   ],
+   "beta": 1.0738960746525374,
+   "beta_err": [
+    0.1346038512222083,
+    0.14131358315856501
+   ],
+   "sigma_f_pairs": 0.004101030790252253,
+   "reliability": 0.9232987145896305,
+   "beta_dilution_corrected": 1.16310794944607,
+   "A": 1.0784062973325064,
+   "tau_intrinsic": 0.03090662615111872,
+   "rho_s_vs_fhotG": -0.4955081650644389,
+   "p_s_vs_fhotG": 1.909894625969903e-06
+  },
+  {
+   "tag": "bb_E0.10",
+   "label": "Baseline: giant family (free colour) + blackbody + nebular + lines",
+   "f_kind": "instr_f860",
+   "n": 83,
+   "f_hot_G_median": 0.20719828119317554,
+   "f_rvs_mean": 0.06451755589921021,
+   "f_rvs_range": [
+    0.04562622896135557,
+    0.08875934772918231
+   ],
+   "beta": 0.9891549087081682,
+   "beta_err": [
+    0.13591580293930983,
+    0.12574973079880059
+   ],
+   "sigma_f_pairs": 0.005982586059587306,
+   "reliability": 0.8569576712289435,
+   "beta_dilution_corrected": 1.1542634390443622,
+   "A": 1.072718974047845,
+   "tau_intrinsic": 0.031135662149766714,
+   "rho_s_vs_fhotG": -0.4955081650644389,
+   "p_s_vs_fhotG": 1.909894625969903e-06
+  },
+  {
+   "tag": "bb_E0.08",
+   "label": "Baseline at E(B-V) = 0.08",
+   "f_kind": "sed_846_870",
+   "n": 83,
+   "f_hot_G_median": 0.19932841504299745,
+   "f_rvs_mean": 0.06033253545703996,
+   "f_rvs_range": [
+    0.04413876667146962,
+    0.08310243446434987
+   ],
+   "beta": 1.1304558569856515,
+   "beta_err": [
+    0.14533172501495617,
+    0.14511058372086305
+   ],
+   "sigma_f_pairs": 0.0039560477672764965,
+   "reliability": 0.9209877463270429,
+   "beta_dilution_corrected": 1.2274385424713636,
+   "A": 1.077752247042639,
+   "tau_intrinsic": 0.03090753802109497,
+   "rho_s_vs_fhotG": -0.49655765920826156,
+   "p_s_vs_fhotG": 1.80251203817393e-06
+  },
+  {
+   "tag": "bb_E0.08",
+   "label": "Baseline at E(B-V) = 0.08",
+   "f_kind": "instr_f860",
+   "n": 83,
+   "f_hot_G_median": 0.19932841504299745,
+   "f_rvs_mean": 0.060760169283552996,
+   "f_rvs_range": [
+    0.04285622278066607,
+    0.08369851909600076
+   ],
+   "beta": 1.0343622945767061,
+   "beta_err": [
+    0.14510187482374093,
+    0.14559671822724396
+   ],
+   "sigma_f_pairs": 0.005449219817809244,
+   "reliability": 0.8667402439039558,
+   "beta_dilution_corrected": 1.1933936399650145,
+   "A": 1.0715979100126205,
+   "tau_intrinsic": 0.031277236667806324,
+   "rho_s_vs_fhotG": -0.49655765920826156,
+   "p_s_vs_fhotG": 1.80251203817393e-06
+  },
+  {
+   "tag": "bb_E0.12",
+   "label": "Baseline at E(B-V) = 0.12",
+   "f_kind": "sed_846_870",
+   "n": 83,
+   "f_hot_G_median": 0.21533541089846508,
+   "f_rvs_mean": 0.06793822723424107,
+   "f_rvs_range": [
+    0.05005323666426711,
+    0.09308620537806116
+   ],
+   "beta": 1.0206182774484427,
+   "beta_err": [
+    0.12722439845759648,
+    0.13148220544242284
+   ],
+   "sigma_f_pairs": 0.004253469896406455,
+   "reliability": 0.9253954314767302,
+   "beta_dilution_corrected": 1.102899628345644,
+   "A": 1.0790699243883708,
+   "tau_intrinsic": 0.030906055090859058,
+   "rho_s_vs_fhotG": -0.49500440787540406,
+   "p_s_vs_fhotG": 1.9635537947250945e-06
+  },
+  {
+   "tag": "bb_E0.12",
+   "label": "Baseline at E(B-V) = 0.12",
+   "f_kind": "instr_f860",
+   "n": 83,
+   "f_hot_G_median": 0.21533541089846508,
+   "f_rvs_mean": 0.068508253766353,
+   "f_rvs_range": [
+    0.048485633526074955,
+    0.09531334793626492
+   ],
+   "beta": 0.9412113115113134,
+   "beta_err": [
+    0.12760610769343028,
+    0.11587117026741578
+   ],
+   "sigma_f_pairs": 0.006625097499769738,
+   "reliability": 0.8442646826737026,
+   "beta_dilution_corrected": 1.1148296628144985,
+   "A": 1.0734884722891103,
+   "tau_intrinsic": 0.031028051665492502,
+   "rho_s_vs_fhotG": -0.49500440787540406,
+   "p_s_vs_fhotG": 1.9635537947250945e-06
+  },
+  {
+   "tag": "phys",
+   "label": "Physical steady-state disc (Mdot per epoch; systematics check)",
+   "f_kind": "sed_846_870",
+   "n": 83,
+   "f_hot_G_median": 0.17430545987045795,
+   "f_rvs_mean": 0.050244433946329325,
+   "f_rvs_range": [
+    0.034477947223635445,
+    0.07017357644483549
+   ],
+   "beta": 1.3137298394190398,
+   "beta_err": [
+    0.15456291562719837,
+    0.16312014000792652
+   ],
+   "sigma_f_pairs": 0.004223366028339612,
+   "reliability": 0.8810271928358746,
+   "beta_dilution_corrected": 1.4911342692957863,
+   "A": 1.075201885530916,
+   "tau_intrinsic": 0.030816495053876194,
+   "rho_s_vs_fhotG": -0.4910373200117543,
+   "p_s_vs_fhotG": 2.438593023304472e-06
+  },
+  {
+   "tag": "fam_free_E0.08",
+   "label": "Phenomenological disc shape, T* = 6e5 K (superseded)",
+   "f_kind": "sed_846_870",
+   "n": 83,
+   "f_hot_G_median": 0.16740537443923725,
+   "f_rvs_mean": 0.04745177609297517,
+   "f_rvs_range": [
+    0.03303932121402948,
+    0.06551219994013363
+   ],
+   "beta": 1.3636035709456744,
+   "beta_err": [
+    0.16965928798590424,
+    0.17769332168876062
+   ],
+   "sigma_f_pairs": 0.0038792985166316903,
+   "reliability": 0.8890969781734491,
+   "beta_dilution_corrected": 1.533694978636691,
+   "A": 1.0737052616375884,
+   "tau_intrinsic": 0.030963348974607827,
+   "rho_s_vs_fhotG": -0.48236849838377893,
+   "p_s_vs_fhotG": 3.878859227942756e-06
+  },
+  {
+   "tag": "fam_free_E0.08",
+   "label": "Phenomenological disc shape, T* = 6e5 K (superseded)",
+   "f_kind": "instr_f860",
+   "n": 83,
+   "f_hot_G_median": 0.16740537443923725,
+   "f_rvs_mean": 0.04713697732746361,
+   "f_rvs_range": [
+    0.0330729798919367,
+    0.0650131822061484
+   ],
+   "beta": 1.2650598014818921,
+   "beta_err": [
+    0.20832575532637998,
+    0.2139572915375465
+   ],
+   "sigma_f_pairs": 0.0036439722286979183,
+   "reliability": 0.9010614676121356,
+   "beta_dilution_corrected": 1.403966152092124,
+   "A": 1.0678811864695774,
+   "tau_intrinsic": 0.03177901898577555,
+   "rho_s_vs_fhotG": -0.48236849838377893,
+   "p_s_vs_fhotG": 3.878859227942756e-06
+  },
+  {
+   "tag": "disc_fixed_E0.08",
+   "label": "Disc, fixed template mixture (superseded)",
+   "f_kind": "instr_f860",
+   "n": 83,
+   "f_hot_G_median": 0.17870787972718466,
+   "f_rvs_mean": 0.049243647596418826,
+   "f_rvs_range": [
+    0.03216632111116753,
+    0.07941394602673195
+   ],
+   "beta": 0.9130297524369798,
+   "beta_err": [
+    0.22129782814631105,
+    0.16575846598264288
+   ],
+   "sigma_f_pairs": 0.009468574585994979,
+   "reliability": 0.6591136706305435,
+   "beta_dilution_corrected": 1.385238682067581,
+   "A": 1.0515095528365492,
+   "tau_intrinsic": 0.031815773520718585,
+   "rho_s_vs_fhotG": -0.5068636917006003,
+   "p_s_vs_fhotG": 1.0106481819422188e-06
+  },
+  {
+   "tag": "baseline",
+   "label": "Empirical A-star hot templates (superseded)",
+   "f_kind": "instr_f860",
+   "n": 83,
+   "f_hot_G_median": 0.11930960243421365,
+   "f_rvs_mean": 0.029650537813163968,
+   "f_rvs_range": [
+    0.02092682393781838,
+    0.042057953336693266
+   ],
+   "beta": 2.1419220660261424,
+   "beta_err": [
+    0.34259579535717943,
+    0.3096125861264374
+   ],
+   "sigma_f_pairs": 0.0023386803398424082,
+   "reliability": 0.9006263131307845,
+   "beta_dilution_corrected": 2.3782583684240004,
+   "A": 1.072352967036041,
+   "tau_intrinsic": 0.030967096051524874,
+   "rho_s_vs_fhotG": -0.4779396330968473,
+   "p_s_vs_fhotG": 4.893029174506204e-06
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+GaiaSource                                                        rows=1
+GaiaSourceWithRv                                                  rows=1
+SpuriousSignal                                                    rows=1
+All-source/AllSourceAstrometry                                    rows=1
+All-source/AllSourceFlags                                         rows=1
+All-source/AllSourceMatch                                         rows=0
+All-source/AllSourcePhotometry                                    rows=1
+All-source/AllSourceRvs                                           rows=1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+All-source/CrowdedFieldSourceEnvironmentMatch                     error: IndexError: -1 out of bounds
+Astrophysical_parameters/ApChem                                   rows=1
+Astrophysical_parameters/ApClass                                  rows=1
+Astrophysical_parameters/ApClassIr                                rows=0
+Astrophysical_parameters/ApEmission                               rows=1
+Astrophysical_parameters/ApHot                                    rows=0
+Astrophysical_parameters/ApRvs                                    rows=1
+Astrophysical_parameters/ApRvsEpoch                               rows=0
+Astrophysical_parameters/ApXp                                     rows=1
+Astrophysical_parameters/ApXpEpoch                                rows=0
+Astrophysical_parameters/ApXpSupp                                 rows=1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Astrophysical_parameters/InterstellarMediumParams                 error: IndexError: -1 out of bounds
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Astrophysical_parameters/InterstellarMediumSpectra                error: IndexError: -1 out of bounds
+Astrophysical_parameters/McmcSamplesGspPhot                       rows=1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Astrophysical_parameters/OaNeuronInformation                      error: IndexError: -1 out of bounds
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Astrophysical_parameters/OaNeuronXpSpectra                        error: IndexError: -1 out of bounds
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Astrophysical_parameters/TotalGalacticExtinctionMap               error: IndexError: -1 out of bounds
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Astrophysical_parameters/TotalGalacticExtinctionMapOpt            error: IndexError: -1 out of bounds
+Astrophysical_parameters/TrainingSourcesDsc                       rows=0
+Astrophysical_parameters/TrainingSourcesUcaOa                     rows=0
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Astrophysical_parameters/UcaNeuronInformation                     error: IndexError: -1 out of bounds
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Astrophysical_parameters/UcaNeuronXpSpectra                       error: IndexError: -1 out of bounds
+Auxiliary/BamObservation                                          SKIPPED (7973 unpartitioned files)
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Auxiliary/CommandedScanLaw                                        error: IndexError: -1 out of bounds
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Auxiliary/GaiaGap                                                 error: IndexError: -1 out of bounds
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Auxiliary/GbotObservation                                         error: IndexError: -1 out of bounds
+Auxiliary/OnboardDetectionAfXp                                    SKIPPED (7669 unpartitioned files)
+Auxiliary/OnboardDetectionRvs                                     SKIPPED (1996 unpartitioned files)
+Bright_stars/BrightSourceAstrometry                               rows=0
+Bright_stars/BrightSourceEpochAstrometry                          rows=0
+Cross_match/Dr3Neighbourhood                                      rows=1
+Crowded_fields/CrowdedFieldCoverageMap                            error: ValueError: invalid literal for int() with base 4: 'AADE_S_WINDOW'
+Crowded_fields/CrowdedFieldEpochAstrometry                        rows=0
+Crowded_fields/CrowdedFieldEpochPhotometry                        rows=0
+Crowded_fields/CrowdedFieldImage                                  error: ValueError: invalid literal for int() with base 4: 'AADE_S_WINDOW'
+Crowded_fields/CrowdedFieldImageSummary                           error: ValueError: invalid literal for int() with base 4: 'AADE_S_WINDOW'
+Crowded_fields/CrowdedFieldSource                                 rows=0
+Extra-galactic/GalaxyCandidates                                   rows=0
+Extra-galactic/GalaxyMorphologyInputList                          rows=0
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Extra-galactic/GravLensCombination                                error: IndexError: -1 out of bounds
+Extra-galactic/GravLensComponent                                  rows=0
+Extra-galactic/GravLensInputList                                  rows=0
+Extra-galactic/GravLensObservation                                rows=0
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Extra-galactic/GravLensOutlier                                    error: IndexError: -1 out of bounds
+Extra-galactic/GravLensRedshift                                   rows=0
+Extra-galactic/GravLensXpMeanSpectrum                             rows=0
+Extra-galactic/QsoCandidates                                      rows=0
+Extra-galactic/QsoMorphologyInputList                             rows=0
+Golden_sample/EpochAstrometryGoldenSample                         rows=230
+Golden_sample/EpochImageGoldenSample                              rows=230
+Golden_sample/EpochPhotometryCcdGoldenSample                      rows=227
+Golden_sample/XpEpochCrowdingGoldenSample                         rows=197
+Golden_sample/XpEpochSpectrumGoldenSample                         rows=227
+Non-single_stars/NssAccelerationAstro                             rows=0
+Non-single_stars/NssAccelerationAstroSupp                         rows=0
+Non-single_stars/NssEpochFlags                                    rows=0
+Non-single_stars/NssMasses                                        rows=0
+Non-single_stars/NssMassesSupp                                    rows=0
+Non-single_stars/NssMultipleOrbits                                rows=0
+Non-single_stars/NssMultipleOrbitsSupp                            rows=0
+Non-single_stars/NssMultiplicity                                  rows=0
+Non-single_stars/NssNonLinearSpectro                              rows=0
+Non-single_stars/NssResolvedPair                                  rows=0
+Non-single_stars/NssResolvedPairSupp                              rows=0
+Non-single_stars/NssTwoBodyOrbit                                  rows=0
+Non-single_stars/NssTwoBodyOrbitSupp                              rows=0
+Non-single_stars/NssVimFl                                         rows=0
+Non-single_stars/OpticalPair                                      rows=0
+Performance_verification/AsteroidFamilyProperElements             rows=0
+Performance_verification/AstrometricSatelliteDetections           rows=0
+Performance_verification/AstrometricSatellitePhysModel            rows=0
+Performance_verification/BhTwoBodyOrbit                           rows=0
+Performance_verification/GaiaExoplanetCandidates                  rows=0
+Performance_verification/Gbms                                     rows=0
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Performance_verification/GbmsMultiples                            error: IndexError: -1 out of bounds
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Performance_verification/GbmsSelectionFunction                    error: IndexError: -1 out of bounds
+Performance_verification/LmcSmcMembers                            rows=0
+Performance_verification/M31M33Members                            rows=0
+Performance_verification/NearestStarsDynamics                     rows=0
+Performance_verification/NssOrbitalAlternativeValidationCriteriaK1A0 rows=0
+Performance_verification/NssOrbitalAlternativeValidationCriteriaK1A23 rows=0
+Performance_verification/NssOrbitalAlternativeValidationCriteriaK2A0 rows=0
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Performance_verification/OnboardSsoAfDetection                    error: IndexError: -1 out of bounds
+Performance_verification/ResolvedPairOrbit                        rows=0
+Performance_verification/RvCombinedOrbitalSolutions               rows=0
+Performance_verification/RvConstrainedMultipleSystems             rows=0
+Performance_verification/RvConstrainedSingleSystems               rows=0
+Photometry/EpochPhotometry                                        rows=227
+Photometry/SyntheticPhotometryGspc                                rows=0
+Reference_frame/FrameRotatorSource                                rows=0
+Reference_frame/GaiaCrf4                                          rows=0
+Reference_frame/GaiaCrf4ExternalNames                             rows=0
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Science_Alerts/AlertsMixedinSourceids                             error: IndexError: -1 out of bounds
+Science_Alerts/ScienceAlerts                                      rows=0
+cdn: _one failed (IndexError: -1 out of bounds); retry 1
+cdn: _one failed (IndexError: -1 out of bounds); retry 2
+cdn: _one failed (IndexError: -1 out of bounds); retry 3
+Science_Alerts/SsoAlerts                                          error: IndexError: -1 out of bounds
+Source_environment/GaiaSourceEnvironment                          rows=0
+Source_environment/ResidualImage                                  rows=1
+Spectroscopy/RvsEpochParametersDouble                             rows=0
+Spectroscopy/RvsEpochParametersSingle                             rows=89
+Spectroscopy/RvsMeanSpectrum                                      rows=1
+Spectroscopy/RvsTransitDescription                                rows=135
+Spectroscopy/RvsTwoBodyOrbit                                      rows=0
+Spectroscopy/XpContinuousMeanSpectrum                             rows=1
+Spectroscopy/XpSummary                                            rows=1
+Variability/VariAgn                                               rows=0
+Variability/VariCepheid                                           rows=0
+Variability/VariClassifierFeature                                 rows=1
+Variability/VariClassifierResult                                  rows=4
+Variability/VariCompactCompanion                                  rows=0
+Variability/VariEclipsingBinary                                   rows=0
+Variability/VariEpochFlags                                        rows=227
+Variability/VariFlaringStar                                       rows=0
+Variability/VariGvdClassifierFeature                              rows=1
+Variability/VariLongPeriodVariable                                rows=1
+Variability/VariMicrolensing                                      rows=0
+Variability/VariPlanetaryTransit                                  rows=0
+Variability/VariPmsOscillator                                     rows=0
+Variability/VariRadVelStatistics                                  rows=1
+Variability/VariRotationModulation                                rows=0
+Variability/VariRrlyrae                                           rows=0
+Variability/VariShortTimescale                                    rows=0
+Variability/VariSummary                                           rows=1
+Variability/VariUnsupervised                                      rows=1
+Variability/VariYso                                               rows=0
+
+T CrB found in: {
+ "GaiaSource": 1,
+ "GaiaSourceWithRv": 1,
+ "SpuriousSignal": 1,
+ "All-source/AllSourceAstrometry": 1,
+ "All-source/AllSourceFlags": 1,
+ "All-source/AllSourcePhotometry": 1,
+ "All-source/AllSourceRvs": 1,
+ "Astrophysical_parameters/ApChem": 1,
+ "Astrophysical_parameters/ApClass": 1,
+ "Astrophysical_parameters/ApEmission": 1,
+ "Astrophysical_parameters/ApRvs": 1,
+ "Astrophysical_parameters/ApXp": 1,
+ "Astrophysical_parameters/ApXpSupp": 1,
+ "Astrophysical_parameters/McmcSamplesGspPhot": 1,
+ "Cross_match/Dr3Neighbourhood": 1,
+ "Golden_sample/EpochAstrometryGoldenSample": 230,
+ "Golden_sample/EpochImageGoldenSample": 230,
+ "Golden_sample/EpochPhotometryCcdGoldenSample": 227,
+ "Golden_sample/XpEpochCrowdingGoldenSample": 197,
+ "Golden_sample/XpEpochSpectrumGoldenSample": 227,
+ "Photometry/EpochPhotometry": 227,
+ "Source_environment/ResidualImage": 1,
+ "Spectroscopy/RvsEpochParametersSingle": 89,
+ "Spectroscopy/RvsMeanSpectrum": 1,
+ "Spectroscopy/RvsTransitDescription": 135,
+ "Spectroscopy/XpContinuousMeanSpectrum": 1,
+ "Spectroscopy/XpSummary": 1,
+ "Variability/VariClassifierFeature": 1,
+ "Variability/VariClassifierResult": 4,
+ "Variability/VariEpochFlags": 227,
+ "Variability/VariGvdClassifierFeature": 1,
+ "Variability/VariLongPeriodVariable": 1,
+ "Variability/VariRadVelStatistics": 1,
+ "Variability/VariSummary": 1,
+ "Variability/VariUnsupervised": 1
+}

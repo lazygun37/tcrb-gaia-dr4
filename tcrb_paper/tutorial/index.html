@@ -1,0 +1,769 @@
+<title>T CrB DR4 Primer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global", scale: 0.95, mtextInheritFont: true },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<style>
+/* Layout: one reading column (~68ch) with figures allowed to run wider; a compact contents bar at the top.
+   Palette borrowed from the paper's figures: giant red, hot-light blue, Gaia orange, on a faintly blue-grey ground. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --fg: #1b2330;
+  --muted: #566173;
+  --rule: #d9dee6;
+  --accent: #1f5fa8;          /* hot-light blue */
+  --giant: #a8202f;           /* giant red */
+  --gaia: #c4560c;            /* Gaia orange */
+  --note-bg: #eef3fa;
+  --warn-bg: #fbf1e8;
+  --plate: #ffffff;
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #171e27; --fg: #e3e8ef; --muted: #9aa6b6; --rule: #2c3644;
+    --accent: #7fb0e8; --giant: #f08a93; --gaia: #f0a066; --note-bg: #18263a; --warn-bg: #2d2219; --plate: #ffffff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #171e27; --fg: #e3e8ef; --muted: #9aa6b6; --rule: #2c3644;
+  --accent: #7fb0e8; --giant: #f08a93; --gaia: #f0a066; --note-bg: #18263a; --warn-bg: #2d2219; --plate: #ffffff;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+}
+.page {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+.col { max-width: 46rem; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5vw, 3rem); margin: 0.2rem 0 0.8rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.75rem; margin: 3.5rem 0 0.6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.25rem; margin: 2.2rem 0 0.4rem; }
+h2 .num, h3 .num { font-family: var(--font-mono); font-size: 0.7em; color: var(--muted); margin-right: 0.5em; font-weight: 500; }
+p { margin: 0.6rem 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gaia); }
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 44rem; }
+.meta { font-size: 0.85rem; color: var(--muted); }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul { padding-left: 1.2rem; margin: 0.5rem 0; }
+li { margin: 0.3rem 0; }
+li::marker { color: var(--muted); }
+strong { font-weight: 600; }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 1.4rem 0 0.5rem; padding: 0.8rem 0; border-block: 1px solid var(--rule); font-size: 0.92rem; }
+.toc a { text-decoration: none; color: var(--fg); }
+.toc a:hover { color: var(--accent); }
+.toc .mono { color: var(--muted); margin-right: 0.3em; }
+.callout { background: var(--note-bg); border-radius: 6px; padding: 0.8rem 1rem; margin: 1rem 0; }
+.callout.warn { background: var(--warn-bg); }
+.callout .label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.2rem; }
+.callout p:first-of-type { margin-top: 0; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+figure { margin: 1.6rem 0; }
+.plate { background: var(--plate); border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem; }
+.plate img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.5rem; max-width: 52rem; line-height: 1.5; }
+figcaption b { color: var(--fg); font-weight: 600; }
+.diagram { overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 480px; height: auto; }
+.diagram .ink { fill: var(--fg); }
+.diagram .muted { fill: var(--muted); }
+.diagram .stroke { stroke: var(--fg); fill: none; }
+.diagram .stroke-muted { stroke: var(--muted); fill: none; }
+.diagram .accent { fill: var(--accent); }
+.diagram .stroke-accent { stroke: var(--accent); fill: none; }
+.diagram .giant { fill: var(--giant); fill-opacity: 0.85; }
+.diagram .gaia { fill: var(--gaia); }
+.diagram .stroke-gaia { stroke: var(--gaia); fill: none; }
+.diagram text { font-family: var(--font-body); font-size: 13px; fill: var(--fg); }
+.diagram text.small { font-size: 11.5px; fill: var(--muted); }
+.diagram text.math { font-family: var(--font-display); font-style: italic; font-size: 15px; }
+.tablewrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; font-size: 0.8rem; letter-spacing: 0.03em; color: var(--muted); border-bottom: 1.5px solid var(--fg); }
+td.num, th.num { white-space: nowrap; }
+tr.sub td { color: var(--muted); }
+.glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; margin: 1.4rem 0; }
+.glance div { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.7rem 0.9rem; min-width: 0; }
+.glance .k { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.glance .v { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.25; margin: 0.15rem 0; font-variant-numeric: tabular-nums; }
+.glance .c { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+.math-block { overflow-x: auto; margin: 0.8rem 0; }
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media print { mjx-container[display="true"] svg { max-width: 100%; height: auto; } .math-block { overflow: visible; } }
+pre.mermaid { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; overflow-x: auto; text-align: center; }
+dl.gloss { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: 0.35rem 1.2rem; font-size: 0.93rem; }
+dl.gloss dt { font-weight: 600; }
+dl.gloss dd { margin: 0; color: var(--fg); }
+.primer { border: 1px dashed var(--muted); border-radius: 6px; padding: 0.8rem 1rem; margin: 1.2rem 0; background: var(--surface); max-width: 52rem; }
+.primer > .label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--gaia); display: block; margin-bottom: 0.3rem; }
+.primer h4 { font-family: var(--font-display); font-size: 1.05rem; margin: 0.2rem 0 0.4rem; }
+.primer p:first-of-type { margin-top: 0; }
+.primer ul:last-child, .primer p:last-child { margin-bottom: 0; }
+@media (max-width: 560px) {
+  body { font-size: 15px; }
+  dl.gloss { grid-template-columns: 1fr; }
+  dl.gloss dd { margin-bottom: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="page">
+<header class="col">
+  <div class="eyebrow">Co-author guide · Gaia DR4 · T Coronae Borealis</div>
+  <h1>T CrB DR4 Primer</h1>
+  <p class="lead">How the analysis behind <em>The orbit of the recurrent nova T Coronae Borealis as seen by Gaia and analysed with Claude</em> works: what Gaia actually measures, which models we fit to it, what had to be decided along the way, and what comes out.</p>
+  <p class="meta">Boxes marked <span class="mono" style="color: var(--gaia)">PRIMER</span> give short, self-contained introductions to the basic concepts, for readers who want them. All numbers are from the current working version of 7 December 2026 (joint fit <span class="mono">xpfix_badrift4_fdxp</span>, XP fit <span class="mono">bb_E0.10</span>), which differs from the version frozen for co-author review on 5 December in two ways: the reddening is E(B−V) = 0.10 instead of 0.08, and the astrometric systematics are modelled differently (section 2.2). Every change since the freeze is listed in <span class="mono">overleaf/CHANGES_SINCE_FREEZE.md</span>. Code and the running log of every test are in the <span class="mono">tcrb_paper/</span> directory of the analysis repository (<span class="mono">RESULTS.md</span>).</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#glance"><span class="mono">0</span>At a glance</a>
+  <a href="#data"><span class="mono">1</span>What Gaia gives us</a>
+  <a href="#models"><span class="mono">2</span>The models</a>
+  <a href="#decisions"><span class="mono">3</span>Decisions and dead ends</a>
+  <a href="#results"><span class="mono">4</span>Results and meaning</a>
+  <a href="#scrutiny"><span class="mono">5</span>Where to push</a>
+  <a href="#glossary"><span class="mono">6</span>Glossary</a>
+</nav>
+
+<!-- ================================================================ 0 -->
+<section id="glance">
+<h2><span class="num">0</span>At a glance</h2>
+<div class="col">
+<p>T CrB is a symbiotic recurrent nova: a massive white dwarf (WD) accreting from an M giant in a 227.6-day orbit. Whether the WD is close to the Chandrasekhar mass depends on the orbital inclination, which until now was inferred only indirectly. Gaia DR4 lets us see the orbit directly, because the light centre of the system (dominated by the giant) traces a small ellipse on the sky.</p>
+</div>
+<div class="glance">
+  <div><div class="k">Inclination</div><div class="v">66.0 ± 1.7°</div><div class="c">10.9° (≈ 6σ) above Hinkle et al. (2025)</div></div>
+  <div><div class="k">Photocentre orbit</div><div class="v">0.468 ± 0.018 mas</div><div class="c">semi-major axis α, at the mean hot fraction</div></div>
+  <div><div class="k">Parallax</div><div class="v">1.100 ± 0.016 mas</div><div class="c">909 ± 13 pc; DR4 catalogue value biased by the orbit (2.9σ)</div></div>
+  <div><div class="k">Hot-light fraction</div><div class="v">21 ± 2 %</div><div class="c">of the G-band light, rising from 13 % (2014) to 25 % (2016)</div></div>
+  <div><div class="k">WD mass</div><div class="v">1.13–1.41 M☉</div><div class="c">for giant masses 0.69–1.12 M☉; 1.37 M☉ needs M<sub>RG</sub> ≈ 1.05 M☉</div></div>
+  <div><div class="k">Hot-light lever arm</div><div class="v">λ ≈ 1.0 ± 0.2</div><div class="c">centre of mass is 1, WD is 1.6–1.8: the hot light is not centred on the WD (3–4σ)</div></div>
+</div>
+
+<figure>
+<pre class="mermaid">
+flowchart LR
+  A["Epoch astrometry<br/>202 transits"] --> J["Joint orbit fit"]
+  R["Epoch RVs<br/>87 epochs"] --> J
+  X["Epoch XP spectra<br/>198 epochs"] --> F["XP forward model"]
+  G["52 nearby M giants<br/>DR4 mean XP"] --> F
+  U["HST/STIS UV spectra"] --> E["2175 Å bump<br/>E(B−V) = 0.10"] --> F
+  F -- "f_hot per transit" --> J
+  F -- "hot fraction at 860 nm" --> V["RVS veiling check"]
+  S["Epoch RVS spectra<br/>89 epochs"] --> V
+  J --> O["i, α, λ, parallax, K"]
+  O --> M["Masses and location<br/>of the hot light"]
+</pre>
+<figcaption><b>How the pieces fit together.</b> Four DR4 epoch products and one external data set (HST ultraviolet spectra) feed three models: the joint orbit fit, the XP decomposition and the RVS veiling check. The hot-light fraction from the XP spectra enters the orbit fit transit by transit.</figcaption>
+</figure>
+</section>
+
+<!-- ================================================================ 1 -->
+<section id="data">
+<h2><span class="num">1</span>What Gaia actually measures and provides</h2>
+
+<h3><span class="num">1.1</span>How Gaia observes</h3>
+<div class="col">
+<ul>
+  <li><strong>Two telescopes, one focal plane.</strong> Gaia spins once every 6 hours. Its two telescopes look 106.5° apart and image onto a single focal plane, so every star is seen through the <em>preceding</em> and the <em>following</em> field of view (FoV).</li>
+  <li><strong>A transit is one sweep across the focal plane.</strong> As the spin carries a star across the CCD mosaic it passes, in order, a sky-mapper CCD (detection), nine astrometric-field (AF) CCDs (positions and G photometry), the BP and RP CCDs (low-resolution prism spectra) and, in four of the seven CCD rows, the RVS spectrograph (R ≈ 11 500 around the Ca II triplet). One transit takes about a minute.</li>
+  <li><strong>The precise measurement is one-dimensional.</strong> The CCDs are read out in time-delay integration along the scan direction. The image position is measured very precisely <em>along</em> the scan (AL) and only coarsely across it. DR4's epoch astrometry for T CrB contains AL measurements only. Each transit therefore gives one number, the along-scan abscissa \(w_k\), not a 2-D position.</li>
+  <li><strong>The scanning law supplies the second dimension.</strong> The spin axis precesses, so different transits cross the star at different scan angles \(\psi_k\). Over 5.5 years, the 1-D measurements at many angles add up to a full 2-D reconstruction of the motion on the sky. Transits come in "bursts": several passes through both FoVs within 1–3 days, separated by weeks.</li>
+  <li><strong>Gating.</strong> Bright stars would saturate, so the CCDs are read with "gates" that shorten the integration. T CrB (G ≈ 8.8) is gated, and the gate changed between transits (gate 4 in 25 of 202 transits, 7–8 otherwise).</li>
+</ul>
+</div>
+
+<figure class="diagram">
+<svg viewBox="0 0 640 300" role="img" aria-labelledby="d1t d1d">
+  <title id="d1t">Along-scan measurement geometry</title>
+  <desc id="d1d">The position of the source on the sky, relative to a reference point, is projected onto the scan direction at angle psi from north. Only this projection, the along-scan abscissa w, is measured.</desc>
+  <!-- axes -->
+  <line x1="120" y1="240" x2="120" y2="30" class="stroke-muted" stroke-width="1.2"/>
+  <polygon points="120,22 115,34 125,34" class="muted"/>
+  <text x="128" y="36" class="small">north (Δδ)</text>
+  <line x1="120" y1="240" x2="440" y2="240" class="stroke-muted" stroke-width="1.2"/>
+  <polygon points="448,240 436,235 436,245" class="muted"/>
+  <text x="400" y="262" class="small">east (Δα*)</text>
+  <text x="96" y="258" class="small">reference</text>
+  <circle cx="120" cy="240" r="3.5" class="ink"/>
+  <!-- scan direction at psi = 60 deg from north towards east: unit (0.866, -0.5) -->
+  <line x1="120" y1="240" x2="406" y2="75" class="stroke-accent" stroke-width="1.6"/>
+  <polygon points="413,71 400,72.5 405.5,81.6" class="accent"/>
+  <text x="372" y="62" class="small" style="fill: var(--accent)">scan direction</text>
+  <!-- psi arc from north to scan direction -->
+  <path d="M120,190 A50,50 0 0 1 163.3,215" class="stroke" stroke-width="1"/>
+  <text x="135" y="183" class="math">ψ</text>
+  <!-- source position P = O + (130,-120) -->
+  <circle cx="250" cy="120" r="6" class="gaia"/>
+  <text x="262" y="112">source</text>
+  <text x="262" y="128" class="small">position + proper motion + parallax + orbit</text>
+  <!-- projection foot F = O + 172.6*u = (269.5, 153.7) -->
+  <line x1="250" y1="120" x2="269.5" y2="153.7" class="stroke-gaia" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="120" y1="240" x2="269.5" y2="153.7" class="stroke-gaia" stroke-width="4" stroke-linecap="round"/>
+  <text x="196" y="218" class="math" style="fill: var(--gaia)">w</text>
+  <!-- right annotation -->
+  <text x="470" y="120">measured:</text>
+  <text x="470" y="140" class="math">w = Δα* sin ψ + Δδ cos ψ</text>
+  <text x="470" y="170" class="small">one number per transit,</text>
+  <text x="470" y="186" class="small">precision ≈ 0.05–0.1 mas;</text>
+  <text x="470" y="202" class="small">the across-scan offset</text>
+  <text x="470" y="218" class="small">is not used</text>
+</svg>
+<figcaption><b>What one transit measures.</b> The source's offset from a reference position is projected onto the scan direction. Each transit has its own scan angle ψ, so a set of transits samples the motion from many directions. The orbit of T CrB is only ±0.5 mas in these units, comparable to five to ten times the per-transit noise.</figcaption>
+</figure>
+
+<h3><span class="num">1.2</span>What DR4 publishes for one source</h3>
+<div class="col"><p>DR4 is the first Gaia release with <em>epoch</em> data for every source: the individual transit measurements rather than only the averaged catalogue solution. These are the tables we used for T CrB.</p></div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Product</th><th>One row is</th><th>What it contains</th><th>Format quirks</th><th class="num">T CrB</th></tr></thead>
+<tbody>
+<tr><td><strong>Epoch astrometry</strong></td><td>one FoV transit</td><td>AL centroid per CCD (mas, relative to a reference position), its error, scan angle ψ, parallax factor, colour factor ∂w/∂ν<sub>eff</sub>, the ν<sub>eff</sub> assumed, CCD gate, flags for which CCDs the DR4 solution used</td><td>arrays of 10 (sky mapper + 9 AF CCDs); along-scan only; times in TCB</td><td class="num">230 transits, 202 used; 2015.0–2020.0</td></tr>
+<tr><td><strong>Epoch photometry</strong></td><td>one transit</td><td>G flux per AF CCD, plus BP and RP integrated fluxes</td><td>e<sup>−</sup> s<sup>−1</sup></td><td class="num">227</td></tr>
+<tr><td><strong>Epoch XP spectra</strong></td><td>one transit</td><td>60 BP + 60 RP flux samples with errors, gate, window class</td><td>sampled at <em>pseudo-wavelengths</em> (positions on the CCD), in e<sup>−</sup> s<sup>−1</sup>: internally calibrated, not in physical wavelength or flux units</td><td class="num">227, 198 used</td></tr>
+<tr><td><strong>Epoch RVS spectra</strong></td><td>one transit</td><td>961 pixels over 846–870 nm (0.025 nm)</td><td>normalised to a pseudo-continuum; barycentric frame; vacuum wavelengths</td><td class="num">89</td></tr>
+<tr><td><strong>Epoch RVs</strong></td><td>one transit</td><td>radial velocity and error from template cross-correlation, validity and emission-line flags, G<sub>RVS</sub></td><td>km s<sup>−1</sup>, barycentric; epochs with emission get no RV</td><td class="num">89, 87 valid</td></tr>
+<tr><td><strong>Catalogue</strong> (gaia_source etc.)</td><td>one source</td><td>single-star 5-parameter astrometry, mean photometry and spectra, astrophysical parameters, variability models</td><td>assumes a single star unless a binary solution exists</td><td class="num">RUWE 1.85; no binary solution</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="col">
+<ul>
+  <li><strong>The abscissa contains everything at once.</strong> \(w_k\) is the offset of the measured centroid along the scan. It carries the star's position, proper motion and parallax, the orbit, and any instrumental error. We combine the CCDs that the DR4 solution used into one \(w_k\) per transit, with inverse-variance weights.</li>
+  <li><strong>Helper quantities come with each transit.</strong> The scan angle \(\psi_k\) says which sky direction \(w_k\) measures. The parallax factor \(\Pi_k\) is the along-scan projection of the parallax ellipse at that time. The colour factor says how much the centroid would move if the star's effective wavenumber \(\nu_{\rm eff}\) differed from the value assumed by the pipeline. It turns out to matter a great deal (section 2.2).</li>
+  <li><strong>XP spectra need an instrument model.</strong> The 120 samples are smeared by the prism's line-spread function and its wavelength-dependent dispersion. To compare a physical spectrum with them we push it through the instrument model (section 2.4) instead of trying to convert the data.</li>
+</ul>
+</div>
+
+<div class="primer">
+<span class="label">Primer</span>
+<h4>Position, proper motion and parallax</h4>
+<ul>
+  <li><strong>Offsets.</strong> Positions are measured as small angular offsets from a reference position \((\alpha_0,\delta_0)\): \(\Delta\delta\) to the north and \(\Delta\alpha^* = \Delta\alpha\cos\delta\) to the east. The factor \(\cos\delta\) turns a difference in right ascension into a true angle on the sky.</li>
+  <li><strong>Proper motion.</strong> The star's own motion through space appears as a steady drift, \(\mu_{\alpha^*}\) and \(\mu_\delta\) in mas yr<sup>−1</sup>, so the offset grows as \(\mu\,\tau\), with \(\tau\) the time in years from the reference epoch (J2017.5 here). T CrB moves 12.8 mas yr<sup>−1</sup>, about 65 mas over the mission, while its orbit is only ±0.5 mas.</li>
+  <li><strong>Parallax.</strong> Gaia orbits the Sun once a year, so nearby stars appear to move round a small ellipse of semi-major axis \(\varpi\) (the parallax; distance in kpc = 1/\(\varpi\) in mas). If \((X,Y,Z)\) is Gaia's position relative to the Solar System barycentre, in AU and equatorial axes, the apparent displacement is \(\varpi\,(p_{\alpha^*},p_\delta)\), with
+  \[ p_{\alpha^*} = X\sin\alpha - Y\cos\alpha, \qquad p_\delta = X\cos\alpha\sin\delta + Y\sin\alpha\sin\delta - Z\cos\delta . \]</li>
+  <li><strong>The parallax factor \(\Pi_k\)</strong> is this displacement per unit parallax, projected on the scan direction of transit \(k\): \(\Pi_k = p_{\alpha^*}\sin\psi_k + p_\delta\cos\psi_k\). DR4 publishes it for every transit, so the parallax enters the model simply as \(\varpi\,\Pi_k\).</li>
+  <li><strong>Together</strong> these give the "five-parameter" single-star model, the first line of the astrometric model in section 2.1. It is linear in all five parameters.</li>
+</ul>
+</div>
+
+<figure>
+<div class="plate"><img src="fig_abscissa.png" alt="Two panels: raw along-scan abscissae versus time spanning ±30 mas, matched by the model; and the residual orbital signal of about ±0.5 mas versus orbital phase with the orbit model."></div>
+<figcaption><b>The astrometric data.</b> (a) The raw abscissae span ±30 mas, dominated by proper motion and parallax; the full model (orange circles) matches every transit. (b) After subtracting everything except the orbit, the remaining signal is ±0.5 mas. The model points scatter at a given phase because each transit sees the orbit along a different scan angle.</figcaption>
+</figure>
+
+<figure>
+<div class="plate"><img src="fig_xp_raw.png" alt="BP and RP epoch spectra in pseudo-wavelength samples for a low and a high hot-fraction epoch, with their ratio below."></div>
+<figcaption><b>What an epoch XP spectrum looks like.</b> Flux per sample against sample position, for an epoch with a low (2014.96, 10 %) and a high (2016.44, 27 %) hot-light fraction, each normalised to its total. The top axes give approximate wavelengths. In the high state the BP spectrum is bluer (ratio rising towards 350 nm), and the RP ratio peaks at the Hα emission line near 656 nm. The dip in RP around 800–900 nm is the giant's absorption bands.</figcaption>
+</figure>
+
+<figure>
+<div class="plate"><img src="lightcurve.png" alt="Four-panel light curve of T CrB: the AAVSO record since 1866 with the 1866 and 1946 eruptions, 2004–2026 multiband photometry, the DR4 window in Gaia bands, and the hot-light fraction during DR4."></div>
+<figcaption><b>Context: the state of T CrB during DR4</b> (paper Fig. 1). All DR4 data were taken during the 2015–2023 "super-active" state, when the hot component was bright and variable. That variability is a nuisance (it changes the colour) and an opportunity (it changes the light centre, section 2.3).</figcaption>
+</figure>
+</section>
+
+<!-- ================================================================ 2 -->
+<section id="models">
+<h2><span class="num">2</span>The models</h2>
+
+<h3><span class="num">2.1</span>The orbit: astrometry and radial velocities together</h3>
+<div class="col">
+<p><strong>Physical picture.</strong> The giant and the WD orbit their common centre of mass on circles (the orbit is circular to within e ≈ 0.007). What Gaia tracks is the <em>photocentre</em>, the light-weighted mean position of everything that emits. Since the giant supplies about 80 % of the G-band light, the photocentre follows a slightly shrunken copy of the giant's orbit. Seen at inclination \(i\), the circle projects to an ellipse with axis ratio \(\cos i\).</p>
+<p><strong>The astrometric model.</strong> For transit \(k\) at time \(t_k\):</p>
+</div>
+<div class="math-block">
+\[
+\begin{aligned}
+w_k ={}& \underbrace{\Delta\alpha^*\sin\psi_k + \Delta\delta\cos\psi_k + \tau_k(\mu_{\alpha^*}\sin\psi_k+\mu_\delta\cos\psi_k) + \varpi\,\Pi_k}_{\text{single star: 5 linear parameters}}\\[4pt]
+&+ \underbrace{s_k\big[(BX_k+GY_k)\sin\psi_k + (AX_k+FY_k)\cos\psi_k\big]}_{\text{photocentre orbit}}
+\;+\; \underbrace{\Delta w_k}_{\text{systematics}}
+\end{aligned}
+\]
+</div>
+<div class="col">
+<p>with \(X_k=\cos M_k\), \(Y_k=\sin M_k\), mean anomaly \(M_k = 2\pi(t_k-T_0)/P\), and the Thiele–Innes constants</p>
+</div>
+<div class="math-block">
+\[
+\begin{aligned}
+A &= \alpha(\cos\omega\cos\Omega-\sin\omega\sin\Omega\cos i), \\
+B &= \alpha(\cos\omega\sin\Omega+\sin\omega\cos\Omega\cos i), \\
+F &= -\alpha(\sin\omega\cos\Omega+\cos\omega\sin\Omega\cos i), \\
+G &= -\alpha(\sin\omega\sin\Omega-\cos\omega\cos\Omega\cos i).
+\end{aligned}
+\]
+</div>
+<div class="col">
+<p><strong>The RV model.</strong> The giant's velocity is \(v = \gamma + K_{\rm RG}\cos(\omega + M)\). The angle \(\omega\) and the phase are shared with the astrometry, because the photocentre moves with the giant.</p>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead><tr><th>Parameter</th><th>Meaning</th><th>Mainly constrained by</th><th>Treatment</th></tr></thead>
+<tbody>
+<tr><td>Δα*, Δδ, μ, ϖ</td><td>position, proper motion, parallax</td><td>astrometry</td><td>linear; marginalised analytically (flat priors)</td></tr>
+<tr><td>FoV terms</td><td>along-scan offset of each field of view, and a smooth drift of their difference (section 2.2)</td><td>astrometry</td><td>linear; marginalised analytically</td></tr>
+<tr><td>α</td><td>photocentre semi-major axis (mas), at the mean hot fraction</td><td>astrometry: the <em>size</em> of the ellipse</td><td>sampled</td></tr>
+<tr><td>i, Ω</td><td>inclination; position angle of the ascending node</td><td>astrometry: the <em>shape and orientation</em> of the ellipse</td><td>sampled (cos i flat)</td></tr>
+<tr><td>ω, phase</td><td>orientation within the orbit; timing</td><td>RVs (very precisely)</td><td>sampled</td></tr>
+<tr><td>K<sub>RG</sub>, γ</td><td>giant's RV semi-amplitude, systemic velocity</td><td>RVs</td><td>sampled</td></tr>
+<tr><td>P, e</td><td>period, eccentricity</td><td>decades of ground-based RVs</td><td>fixed: 227.5494 d (Hinkle et al. 2025), e = 0</td></tr>
+<tr><td>λ</td><td>response of the orbit to the hot fraction (section 2.3)</td><td>astrometry and per-transit f<sub>hot</sub></td><td>sampled, flat on (−2, 3.3)</td></tr>
+<tr><td>noise floors</td><td>extra scatter per FoV; RV jitter</td><td>residuals</td><td>sampled, added in quadrature</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout">
+<span class="label">Intuition</span>
+<p>The RVs fix <em>when</em> the giant is where (phase, ω) and how fast it moves (K). The astrometry then only has to fix the size and orientation of the sky ellipse. Together they remove the usual 180° ambiguity in Ω. The inclination comes from the ellipse's shape: how much narrower it is in one direction than the other, seen through many 1-D projections.</p>
+</div>
+
+<div class="primer">
+<span class="label">Primer</span>
+<h4>Orbits from scratch: anomaly, elements, Thiele–Innes, RVs</h4>
+<ul>
+  <li><strong>Mean anomaly.</strong> On a circular orbit each star moves at constant speed, so the angle travelled since a reference time \(T_0\) grows linearly: \(M = 2\pi(t-T_0)/P\). That is the mean anomaly. (For an eccentric orbit the actual angle, the true anomaly, runs ahead of or behind \(M\) and follows from Kepler's equation \(E - e\sin E = M\); for \(e = 0\) the two are equal.)</li>
+  <li><strong>Position in the orbit's own plane.</strong> With one axis pointing to a fixed reference point on the orbit, the star is at \(a\,(\cos M,\ \sin M) = a\,(X, Y)\), where \(a\) is the orbit's radius.</li>
+  <li><strong>Orientation on the sky: the Campbell elements.</strong>
+    <ul>
+      <li>Inclination \(i\): the tilt of the orbit plane relative to the sky (0° face-on, 90° edge-on).</li>
+      <li>\(\Omega\): the position angle (from north through east) of the <em>ascending node</em>, where the star crosses the sky plane moving away from us.</li>
+      <li>\(\omega\): the angle in the orbit plane from the ascending node to the reference point. For a circular orbit only the sum \(\omega + M\), the angle from the node, has meaning.</li>
+    </ul></li>
+</ul>
+<figure class="diagram" style="margin: 0.8rem 0;">
+<svg viewBox="0 0 640 290" role="img" aria-labelledby="d3t d3d">
+  <title id="d3t">Orbital elements</title>
+  <desc id="d3d">Left: the orbit projected on the sky is an ellipse whose long axis lies along the line of nodes, at position angle Omega measured from north through east. Right: seen along the line of nodes, the orbit plane is tilted by the inclination i relative to the sky plane.</desc>
+  <!-- left panel: sky view; east is to the left -->
+  <ellipse cx="170" cy="150" rx="110" ry="41" transform="rotate(50 170 150)" class="stroke-accent" stroke-width="1.6"/>
+  <line x1="80" y1="43" x2="260" y2="257" class="stroke-muted" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="170" y1="150" x2="170" y2="45" class="stroke-muted" stroke-width="1" stroke-dasharray="2 3"/>
+  <circle cx="170" cy="150" r="3" class="ink"/>
+  <circle cx="99.3" cy="65.7" r="5" class="gaia"/>
+  <text x="18" y="58" class="small">ascending node</text>
+  <text x="18" y="72" class="small">(moving away)</text>
+  <path d="M170,105 A45,45 0 0 0 141.1,115.5" class="stroke" stroke-width="1"/>
+  <text x="148" y="96" class="math">Ω</text>
+  <circle cx="161.8" cy="85.1" r="4.5" class="giant"/>
+  <text x="196" y="80" class="small">star: angle ω + M</text>
+  <text x="196" y="94" class="small">from the node</text>
+  <text x="200" y="270" class="small">line of nodes</text>
+  <!-- compass -->
+  <line x1="40" y1="250" x2="40" y2="215" class="stroke" stroke-width="1.2"/>
+  <polygon points="40,209 36,219 44,219" class="ink"/>
+  <text x="34" y="205">N</text>
+  <line x1="40" y1="250" x2="8" y2="250" class="stroke" stroke-width="1.2"/>
+  <polygon points="3,250 13,246 13,254" class="ink"/>
+  <text x="2" y="242">E</text>
+  <text x="70" y="290" class="small">on the sky</text>
+  <!-- right panel: edge-on along the line of nodes -->
+  <line x1="380" y1="150" x2="610" y2="150" class="stroke-muted" stroke-width="1.2"/>
+  <text x="560" y="168" class="small">sky plane</text>
+  <line x1="449" y1="252" x2="531" y2="48" class="stroke-accent" stroke-width="1.6"/>
+  <text x="536" y="50" class="small" style="fill: var(--accent)">orbit plane</text>
+  <path d="M530,150 A40,40 0 0 0 505,112.9" class="stroke" stroke-width="1"/>
+  <text x="530" y="130" class="math">i</text>
+  <line x1="400" y1="175" x2="400" y2="255" class="stroke" stroke-width="1.2"/>
+  <polygon points="400,262 396,251 404,251" class="ink"/>
+  <text x="408" y="250" class="small">to the observer</text>
+  <text x="420" y="290" class="small">seen along the line of nodes</text>
+</svg>
+</figure>
+<ul>
+  <li><strong>Projection and the Thiele–Innes constants.</strong> To put the orbit on the sky, rotate by \(\omega\) within the orbit plane, tilt by \(i\) about the line of nodes, and rotate by \(\Omega\) on the sky. Collecting terms, the star's offsets are
+  \[ \Delta\delta = AX + FY, \qquad \Delta\alpha^* = BX + GY, \qquad z = a\sin i\,(X\sin\omega + Y\cos\omega) = a\sin i\,\sin(\omega+M), \]
+  where \(z\) is the distance along the line of sight (positive away from us). \(A, B, F, G\) are simply the north and east rows of the rotation matrix multiplied by the orbit size; their formulas are in section 2.1. Projecting \((\Delta\alpha^*, \Delta\delta)\) on the scan direction gives the orbit term of the astrometric model.</li>
+  <li><strong>Why use them.</strong> At fixed \(P\) and \(T_0\) the model is linear in \(A, B, F, G\), which is how Gaia's own pipeline fits orbits. We sample the Campbell elements instead, because \(\omega\) and the timing are shared with the RVs and because priors on \(i\) and \(\Omega\) are then natural.</li>
+  <li><strong>The RV equation follows from the same projection.</strong> Differentiating \(z\): \(v = dz/dt = (2\pi a\sin i/P)\cos(\omega+M) = K\cos(\omega+M)\), plus the systemic velocity \(\gamma\). The astrometry and the RVs therefore share \(\omega\) and \(M\): they describe one orbit.</li>
+  <li><strong>What the ellipse tells us.</strong> A circle of radius \(a\) seen at inclination \(i\) becomes an ellipse with semi-major axis \(a\) along the line of nodes and semi-minor axis \(a\cos i\). The axis ratio gives \(i\), the long axis gives \(\Omega\), and the size in mas is \(\alpha = a_{\rm phot}\,[\mathrm{AU}] \times \varpi\,[\mathrm{mas}]\).</li>
+</ul>
+</div>
+
+<div class="primer">
+<span class="label">Primer</span>
+<h4>The mass function, and why Gaia cannot give both masses</h4>
+<ul>
+  <li><strong>Kepler's third law:</strong> \(a^3 = G M_{\rm tot} P^2/4\pi^2\), or \(a\,[\mathrm{AU}]^3 = M_{\rm tot}\,[M_\odot]\,P\,[\mathrm{yr}]^2\).</li>
+  <li><strong>The giant's share:</strong> it orbits the centre of mass at \(a_{\rm RG} = a\,M_{\rm WD}/M_{\rm tot}\), with speed \(2\pi a_{\rm RG}/P\), of which we see \(K = 2\pi a_{\rm RG}\sin i/P\).</li>
+  <li><strong>Eliminating \(a\)</strong> gives the mass function, which the RVs measure directly:
+  \[ f(m) \equiv \frac{P K^3}{2\pi G} = \frac{M_{\rm WD}^3\sin^3 i}{(M_{\rm WD}+M_{\rm RG})^2}. \]</li>
+  <li><strong>What Gaia adds:</strong> \(i\), and therefore \(M_{\rm WD}^3/(M_{\rm WD}+M_{\rm RG})^2\). That is one equation for two unknowns, which is why the WD mass is quoted for assumed giant masses.</li>
+</ul>
+</div>
+
+<figure>
+<div class="plate"><img src="orbit.png" alt="The photocentre orbit on the sky with transit-binned data, and the along-scan residuals."></div>
+<figcaption><b>The photocentre orbit</b> (paper Fig. 5). The fitted ellipse on the sky with the binned data, compared with the giant's orbit, which is larger.</figcaption>
+</figure>
+
+<h3><span class="num">2.2</span>Two systematic effects, and how they are modelled</h3>
+<div class="col">
+<p>A first fit with no systematic terms finds the orbit easily but needs an extra per-transit noise of 0.147 mas. Five single stars of similar brightness within 0.4° of T CrB, observed with the same scanning law, need only 0.02–0.07 mas. Something specific to T CrB is going on, and it turns out to be two separate things.</p>
+<ul>
+  <li><strong>Chromaticity: a real colour error, which we can predict.</strong> Gaia's image centroids depend slightly on the star's colour, and the pipeline corrects for this with a single effective wavenumber per source (1.3305 µm<sup>−1</sup> for T CrB). T CrB's colour changed during the super-active state, so the correction is slightly wrong at each epoch, by \(\Delta\nu_{{\rm eff},k} = \nu_{\rm used} - \nu_{{\rm true},k}\). The residuals do correlate strongly with each transit's colour factor (ρ = +0.57). Instead of fitting the error, we <em>predict</em> it: ν<sub>eff</sub> is a defined quantity (the photon-weighted mean of 1/λ over the BP and RP passbands), and our XP decomposition gives each epoch's spectrum. So
+  \[ \Delta w_k^{\rm chrom} = c_k\,\big(\nu_{\rm used} - \nu_{{\rm XP},k}\big), \]
+  with \(c_k\) Gaia's published colour factor and no free parameters. Our synthetic ν<sub>eff</sub> reproduces Gaia's colour–ν<sub>eff</sub> relation for 52 nearby giants with slope 1.00 and scatter 0.001 µm<sup>−1</sup>, after a constant offset of 0.030 µm<sup>−1</sup> that we remove.</li>
+  <li><strong>A direct check inside each transit.</strong> The colour factor differs between the 9 CCDs of one transit by about 5 mas per µm<sup>−1</sup> (the optics are not equally chromatic across the focal plane). A colour error therefore shifts the CCDs of one transit <em>by different amounts</em>, while anything else (the orbit, the parallax, any offset) shifts them all equally. The slope of CCD centroid against CCD colour factor measures Δν<sub>eff</sub> for every transit, independently of the orbit model. It gives +0.023 ± 0.002 µm<sup>−1</sup> on average (first figure below) and follows the XP prediction year by year (second figure, panel a). For all five control stars it is zero, as it should be.</li>
+  <li><strong>Fields of view: an instrumental drift, which we fit.</strong> The predicted colour shift is needed but not sufficient: the noise floor only drops to 0.13 mas. What remains is a slow drift between Gaia's two fields of view: transits in the preceding and following FoV drift apart, almost mirror-symmetrically, by about 0.5 mas over the mission (second figure, panel b). We fit a constant along-scan offset for each FoV plus a 4th-order polynomial in time for their difference (6 linear parameters):
+  \[ \Delta w_k^{\rm FoV} = o_{\rm P/F} \pm \Delta(t_k), \qquad \Delta(t) = \textstyle\sum_{j=1}^{4} d_j\,\tau^j . \]
+  This improves the fit by Δχ² = 355, lowers the floors to 0.055 and 0.084 mas, and leaves no correlation between the residuals and the colour factor (ρ = 0.02).</li>
+</ul>
+<p>Together they move the inclination from 62.7° (no corrections) to 66.0°. The colour shift alone gives 63.3°, the FoV terms alone 66.1°: the FoV drift does most of the work, the colour shift mainly improves the fit.</p>
+</div>
+<figure>
+<div class="plate"><img src="fig_ccd.png" alt="Left: CCD centroids relative to their transit mean against CCD colour factor relative to the transit mean, stacked over all transits, with binned means following a line of slope 0.023 per micron. Right: histograms of the transit-averaged colour factor for the two fields of view, which barely overlap."></div>
+<figcaption><b>Measuring the colour error inside the transits.</b> (a) Each CCD's centroid and colour factor relative to its own transit's mean, stacked over all 202 transits. Anything common to a transit cancels; what remains is the colour error, a line with slope Δν<sub>eff</sub>. (b) Averaged over a transit, the colour factor mainly tells you <em>which field of view</em> the transit was in. This is why a fitted, time-dependent colour term (the frozen version's model) could soak up the field-of-view drift: it was really fitting the drift, not a colour change.</figcaption>
+</figure>
+<figure>
+<div class="plate" style="max-width: 560px"><img src="systematics.png" alt="Top: the chromatic error measured within transits in half-year bins, following the XP prediction. Bottom: binned along-scan residuals of the two fields of view drifting apart, with the fitted offsets and fourth-order drift."></div>
+<figcaption><b>The two systematics</b> (paper Fig. 4). (a) The colour error measured within the transits (black) and predicted from the XP spectra with no free parameters (blue). (b) Residuals of the two fields of view, with the fitted offsets and drift: the fields drift apart, almost symmetrically.</figcaption>
+</figure>
+<div class="primer">
+<span class="label">Primer</span>
+<h4>Effective wavenumber, the colour factor, and the basic angle</h4>
+<ul>
+  <li><strong>Why colour moves a centroid.</strong> Diffraction makes the image of a star wider at longer wavelengths, and small optical aberrations make that broadening slightly asymmetric. The centroid of a red star therefore sits slightly away from that of a blue star at the same position. Gaia calibrates this as a function of one number per source, the effective wavenumber ν<sub>eff</sub> = ⟨1/λ⟩, averaged over the detected photons (µm<sup>−1</sup>; bluer stars have larger values).</li>
+  <li><strong>The colour factor</strong> \(c = \partial w/\partial\nu_{\rm eff}\) is the published sensitivity of each CCD's centroid to that number. If the assumed ν<sub>eff</sub> is wrong by Δν, the centroid is wrong by \(c\,\Delta\nu\). It differs from CCD to CCD and between the two telescopes.</li>
+  <li><strong>The basic angle</strong> is the 106.5° between Gaia's two lines of sight. Gaia measures it continuously, because a change in it shifts the measurements of the two fields of view in opposite directions along the scan. Its variations are calibrated from the stars themselves and affect every star in the field alike (Mora et al. 2026), so they cannot explain a drift that our nearby control stars do not share.</li>
+  <li><strong>The likely culprit: DR4's colour calibration.</strong> Besides the image-profile chromaticity described by the colour factor, the DR4 astrometric solution fits a second, large-scale colour correction, linear and quadratic in ν<sub>eff</sub> − 1.43 µm<sup>−1</sup>, with separate parameters for each field of view and each ~62-day interval (Hernández et al. 2026, Table 3, effect 5). Its coefficients evolve with time and differ between the fields but are similar across the CCDs of a field. An error in it for one source would therefore be uniform across a transit's CCDs (invisible to our within-transit test) and different in the two fields: exactly T CrB's drift. Only the two sources redder than 1.43 µm<sup>−1</sup> drift (T CrB and the M-giant control). The drift does not follow T CrB's epoch-to-epoch colour or brightness changes, and its amplitude is not set by colour alone. A plausible reason is that one number (ν<sub>eff</sub>) does not describe the chromaticity of T CrB's composite spectrum: within its transits, the image profiles respond as if T CrB were about 0.02 µm<sup>−1</sup> redder than DR4's own value from its BP/RP spectra. This is a hypothesis, not a proof, so the paper models the drift empirically.</li>
+</ul>
+</div>
+<div class="col">
+<p><strong>How the systematics model was validated</strong> (paper Appendix B).</p>
+<ul>
+  <li><strong>Injection and recovery:</strong> T CrB's orbit and its fitted FoV terms were injected into the real data of the five control stars (100 noise realisations each). Without the FoV terms the inclination comes back 0.7–1.4° too low at T CrB's orbit–scan geometry; with them the bias is ≤ 0.3°, and on data without a drift they cost little precision.</li>
+  <li><strong>Alternative drift models:</strong> 3rd- or 5th-order drifts of the FoV difference, or a separate quadratic or quartic for each FoV, give i = 65.7–67.2°; fixing λ gives 65.4°. The 4th-order difference drift has the highest marginalised likelihood, with the same number of parameters as the frozen version's colour term (ΔlnL = +32 against it).</li>
+  <li><strong>Phase-locked colour terms</strong> are not needed (p = 0.46), and a gate-4 offset does not help (Δχ² = 2.1).</li>
+  <li><strong>Control stars:</strong> the four bluer controls show neither a drift nor a colour error; the spurious orbits stay at 0.005–0.034 mas.</li>
+  <li><strong>End to end:</strong> the same code applied to EG And, another symbiotic with an independent DR4 orbit, recovers that orbit within 1.4σ.</li>
+</ul>
+</div>
+
+<div class="primer">
+<span class="label">Primer</span>
+<h4>The statistics used throughout</h4>
+<ul>
+  <li><strong>Likelihood with a noise floor.</strong> With residuals \(r_k\) = data − model, formal errors \(\sigma_k\) and an extra noise term \(s\) added in quadrature,
+  \[ \ln\mathcal L = -\tfrac12\sum_k\left[\frac{r_k^2}{\sigma_k^2+s^2} + \ln\!\big(2\pi(\sigma_k^2+s^2)\big)\right]. \]
+  The first term rewards a small \(s\), the second penalises it, and the balance estimates \(s\) from the scatter of the residuals.</li>
+  <li><strong>Marginalising the linear parameters.</strong> Once the non-linear parameters (α, i, Ω, ω, λ, …) are fixed, the model is linear in the position, proper motion, parallax and systematic coefficients. With flat priors these can be integrated out exactly: a weighted least-squares solution plus a determinant term. The sampler then only explores the non-linear parameters.</li>
+  <li><strong>MCMC.</strong> We use <span class="mono">emcee</span>, in which 48 "walkers" move through parameter space so that, after a burn-in, their positions sample the posterior distribution. We quote medians and 16th–84th percentiles (±1σ for a Gaussian).</li>
+  <li><strong>Δχ² and p-values.</strong> If \(k\) parameters are added to a model and they are not needed, the drop in χ² follows a χ² distribution with \(k\) degrees of freedom (mean \(k\)). The p-value is the probability of a drop at least as large by chance. Δχ² = 355 for 6 parameters is overwhelming; Δχ² = 1.6 for 2 (p = 0.46) is not significant.</li>
+  <li><strong>Reduced χ²</strong> is χ² divided by the degrees of freedom. It is ≈ 1 when the model fits to within the errors. The astrometric fits reach ≈ 1 by construction, through the fitted noise floors. The XP fits use a fixed 2 % error floor instead, and still reach only ≈ 10 per pixel, so there the model, not the noise, limits the fit; χ² differences used to choose the global XP parameters (giant colour, temperature) are therefore divided by the reduced χ² before use.</li>
+  <li><strong>NNLS</strong> (non-negative least squares) is ordinary least squares with every coefficient constrained to be ≥ 0, used where coefficients are fluxes.</li>
+</ul>
+</div>
+
+<h3><span class="num">2.3</span>The hot light and the response parameter λ</h3>
+<div class="col">
+<p>Not all the light comes from the giant. A fraction \(f_{\rm hot}\) comes from the hot component (WD, accretion flow, ionised gas). That light sits somewhere else, so it pulls the photocentre away from the giant, towards the WD. Light emitted at a distance \(\lambda\,a_{\rm RG}\) from the giant pulls it inwards by \(\lambda f_{\rm hot}\,a_{\rm RG}\), where \(a_{\rm RG}\) is the radius of the giant's orbit about the centre of mass.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 210" role="img" aria-labelledby="d2t d2d">
+  <title id="d2t">Lever arm of the hot light</title>
+  <desc id="d2d">The giant at left, the centre of mass at about 58 percent of the separation, the white dwarf at right. The response parameter lambda is zero at the giant, one at the centre of mass and about 1.7 at the white dwarf. The photocentre sits close to the giant, pulled towards the white dwarf.</desc>
+  <line x1="60" y1="100" x2="580" y2="100" class="stroke-muted" stroke-width="1"/>
+  <circle cx="60" cy="100" r="46" class="giant"/>
+  <text x="60" y="166" text-anchor="middle">giant</text>
+  <text x="60" y="182" text-anchor="middle" class="small">≈ 80 % of the light</text>
+  <ellipse cx="560" cy="100" rx="20" ry="11" class="accent" fill-opacity="0.25"/>
+  <circle cx="560" cy="100" r="4" class="accent"/>
+  <text x="560" y="166" text-anchor="middle">white dwarf</text>
+  <text x="560" y="182" text-anchor="middle" class="small">+ hot light (≈ 21 %)</text>
+  <!-- centre of mass at 58% of 500 px -->
+  <circle cx="350" cy="100" r="7" class="stroke" stroke-width="1.4"/>
+  <line x1="343" y1="100" x2="357" y2="100" class="stroke" stroke-width="1.4"/>
+  <line x1="350" y1="93" x2="350" y2="107" class="stroke" stroke-width="1.4"/>
+  <text x="350" y="166" text-anchor="middle">centre of mass</text>
+  <!-- photocentre: lambda f a_RG = 0.9*0.2*290 = 52 px -->
+  <polygon points="112,92 120,100 112,108 104,100" class="gaia"/>
+  <text x="124" y="80" style="fill: var(--gaia)">photocentre</text>
+  <!-- lambda scale -->
+  <line x1="60" y1="36" x2="580" y2="36" class="stroke" stroke-width="1"/>
+  <line x1="60" y1="30" x2="60" y2="42" class="stroke" stroke-width="1"/>
+  <line x1="350" y1="30" x2="350" y2="42" class="stroke" stroke-width="1"/>
+  <line x1="560" y1="30" x2="560" y2="42" class="stroke" stroke-width="1"/>
+  <text x="60" y="24" text-anchor="middle" class="math">λ = 0</text>
+  <text x="350" y="24" text-anchor="middle" class="math">λ = 1</text>
+  <text x="560" y="24" text-anchor="middle" class="math">λ = a / a<tspan baseline-shift="sub" font-size="10">RG</tspan> ≈ 1.7</text>
+  <!-- a_RG bracket -->
+  <path d="M60,128 L60,134 L350,134 L350,128" class="stroke-muted" stroke-width="1"/>
+  <text x="205" y="150" text-anchor="middle" class="small">a<tspan baseline-shift="sub" font-size="9">RG</tspan> = 0.554 AU</text>
+  <path d="M350,128 L350,134 L560,134 L560,128" class="stroke-muted" stroke-width="1"/>
+  <text x="455" y="150" text-anchor="middle" class="small">a<tspan baseline-shift="sub" font-size="9">WD</tspan></text>
+</svg>
+<figcaption><b>The lever arm.</b> λ measures where the hot light is centred, in units of the giant's orbit: 0 at the giant, 1 at the centre of mass, and M<sub>tot</sub>/M<sub>WD</sub> ≈ 1.61–1.79 at the WD (for giant masses 0.69–1.12 M☉). Drawn to scale for λ ≈ 0.9 and f<sub>hot</sub> = 0.2.</figcaption>
+</figure>
+<div class="col">
+<p>Because \(f_{\rm hot}\) changes from transit to transit (we measure it from each epoch's XP spectrum), the photocentre orbit breathes: it shrinks when the hot component brightens. We write this as a per-transit scale factor on the orbit,</p>
+</div>
+<div class="math-block">
+\[ s_k = \frac{1-\lambda f_{{\rm hot},k}}{1-\lambda\langle f_{\rm hot}\rangle}, \qquad \langle f_{\rm hot}\rangle = 0.21 . \]
+</div>
+<div class="callout">
+<span class="label">Size and response are different measurements</span>
+<p><strong>α is the size</strong> of the photocentre orbit at the mean hot fraction. <strong>λ is its response</strong> to changes in the hot fraction, which varies by a factor of about 3 during DR4. Because α absorbs the overall size, λ is set only by the <em>relative</em> changes in \(f_{\rm hot}\) and does not depend on its absolute calibration. The two are only weakly correlated (ρ = −0.22). The size gives a second, independent estimate of λ via the shortfall of the photocentre orbit (section 2.7).</p>
+</div>
+
+<div class="primer">
+<span class="label">Primer</span>
+<h4>Where the photocentre sits, and what λ means</h4>
+<ul>
+  <li><strong>Two sources on a line.</strong> Put the giant at position 0 and the hot light at distance \(d\) towards the WD. If a fraction \(f\) of the light is hot, the light-weighted centre is at \(f\,d\) from the giant.</li>
+  <li><strong>In orbit.</strong> The giant moves on a circle of radius \(a_{\rm RG}\) about the centre of mass, and everything rotates together, so the photocentre moves on a circle of radius \(a_{\rm RG} - f\,d\). Writing \(d = \lambda\,a_{\rm RG}\) gives \(a_{\rm phot} = a_{\rm RG}(1-\lambda f)\).</li>
+  <li><strong>The special values.</strong> The WD is at distance \(a = a_{\rm RG} + a_{\rm WD}\) from the giant. Since \(a_{\rm RG} = a\,M_{\rm WD}/M_{\rm tot}\), light from the WD has \(\lambda = a/a_{\rm RG} = M_{\rm tot}/M_{\rm WD}\). Light centred on the centre of mass has \(d = a_{\rm RG}\), so \(\lambda = 1\).</li>
+  <li><strong>Several components</strong> simply add: \(\lambda f_{\rm hot} = \sum_j f_j\,d_j/a_{\rm RG}\), so λ is the light-weighted mean distance of all the hot light from the giant, in units of \(a_{\rm RG}\).</li>
+</ul>
+</div>
+
+<h3><span class="num">2.4</span>The XP decomposition: how much of the light is hot?</h3>
+<div class="col">
+<p><strong>Approach: forward modelling.</strong> Rather than converting the XP samples to a physical spectrum, we take physical model spectra and simulate what Gaia would record. The DR4 XP instrument model (response, dispersion, line-spread function, as in GaiaXPy 3.0) is linear in the input spectrum. It can therefore be tabulated once as a response matrix \(\mathsf R\), which reproduces full simulations to a few parts per million.</p>
+<p><strong>The model for epoch k</strong> (normalised by that transit's G flux):</p>
+</div>
+<div class="math-block">
+\[ \mathbf y_k = a_k\,\mathbf G_c + b_k\,\mathbf B_T + n_k\,\mathbf N + \sum_g l_{gk}\,\mathbf L_g, \qquad \mathbf G_c = \mathsf R\,[\,S_{\rm giant}(\lambda;c)\,10^{-0.4E\,k(\lambda)}\,],\ \text{etc.} \]
+</div>
+<div class="col">
+<ul>
+  <li><strong>Components.</strong> \(\mathbf G_c\): the giant. \(\mathbf B_T\): a blackbody hot continuum at temperature \(T\). \(\mathbf N\): hydrogen nebular continuum at 10<sup>4</sup> K. \(\mathbf L_g\): groups of emission lines (Hα, higher Balmer lines, He I, He II, O I). Each is reddened by E(B−V) = 0.10 and normalised to unit G flux, so the coefficients are directly the G-band light fractions, and \(f_{\rm hot} = (b+n+\sum l)/(a+b+n+\sum l)\).</li>
+  <li><strong>Per epoch:</strong> all amplitudes, by non-negative least squares. <strong>Global:</strong> the giant's intrinsic colour \(c\) and \(T\), on grids.</li>
+  <li><strong>The giant template.</strong> An empirical family built from the DR4 mean XP spectra of 52 nearby, unreddened M0–M6 giants (within 333 pc, |b| > 25°), fitted at each wavelength as a smooth function of intrinsic colour \(c = G_{\rm BP}-G_{\rm RP}\). A Gaussian prior T<sub>eff</sub> = 3460 ± 100 K is applied, but the data fix the colour so tightly (c = 2.80, about 3560 K) that the prior has no effect.</li>
+  <li><strong>Fit quality.</strong> χ² per pixel ≈ 10 and residuals of 5–10 %: the fit is limited by the models, not the noise, so χ² differences are scaled by the reduced χ² before use.</li>
+</ul>
+</div>
+<div class="primer">
+<span class="label">Primer</span>
+<h4>Low-resolution prism spectra and forward modelling</h4>
+<ul>
+  <li><strong>What BP and RP are.</strong> Two small prisms in front of their own CCDs disperse each star's light along the scan, BP over about 330–680 nm and RP over 640–1050 nm. The resolution is low (λ/Δλ ≈ 30–100) and varies with wavelength.</li>
+  <li><strong>What a sample is.</strong> Each of the 60 samples per prism collects light from a range of wavelengths, weighted by the instrument response at that position: \(y_j = \int \mathcal R_j(\lambda)\,F(\lambda)\,d\lambda\). The relation is <em>linear</em> in the spectrum \(F\), but each wavelength is smeared over several samples.</li>
+  <li><strong>Why forward model.</strong> Recovering \(F\) from the samples is an ill-posed deconvolution; Gaia's "calibrated" spectra are a smoothed approximation. Instead we compute \(\mathcal R F\) for trial physical spectra and compare in the data's own space, where the noise is well defined. Because the response is linear, it can be stored once as a matrix (built from GaiaXPy's simulator), and a model spectrum becomes a matrix–vector product.</li>
+</ul>
+</div>
+
+<div class="primer">
+<span class="label">Primer</span>
+<h4>Blackbody amplitude as a size</h4>
+<p>A sphere of radius \(R\) at distance \(d\) radiating as a blackbody at temperature \(T\) gives a flux density \(F_\lambda = \pi B_\lambda(T)\,(R/d)^2\). The fitted amplitude of the blackbody component therefore translates into a <em>projected radius</em>: the radius of a sphere (or face-on disc) with the same apparent area. The luminosity \(L = 4\pi R^2\sigma T^4\) assumes a sphere. For T CrB, about 9000 K and 3.0 R☉ give about 54 L☉.</p>
+</div>
+
+<figure>
+<div class="plate"><img src="xp_decomposition.png" alt="Example decompositions of epoch XP spectra into giant, hot continuum, nebular continuum and lines, with residuals, and the mean observed hot spectrum compared with the model."></div>
+<figcaption><b>The XP decomposition</b> (paper Fig. 8). Three epochs with low, median and high hot fractions; right, the observed hot spectrum (T CrB minus the fitted giant) averaged over the high-state epochs.</figcaption>
+</figure>
+<div class="col">
+<p><strong>Result:</strong> f<sub>hot</sub> = 21.0 % of the G-band light (blackbody 16.2 %, nebular continuum 2.2 %, lines 2.0 %). The blackbody is at T ≈ 9000 K, with a projected radius of 3.0 R☉ and L ≈ 54 L☉. The dominant uncertainty comes from the giant template. Using each of the 13 family giants near T CrB's colour as the template in turn gives 19.3–23.1 % (16th–84th percentile), so we adopt <strong>21 ± 2 %</strong>.</p>
+</div>
+
+<h3><span class="num">2.5</span>The RVS veiling check</h3>
+<div class="col">
+<p>An independent test of \(f_{\rm hot}\) at 860 nm. Featureless hot light dilutes the giant's absorption lines: if a fraction \(f_k\) of the continuum is hot, the line depths scale as \(1-f_k\). Each epoch RVS spectrum is shifted to the giant's rest frame and fitted as a scaled copy of the median spectrum (plus a linear pseudo-continuum term), giving a depth scale \(s_k\). We then fit</p>
+<div class="math-block">\[ s_k = A\,(1-\beta f_k), \]</div>
+<p>where \(f_k\) is the hot fraction in the RVS window <em>predicted</em> by the XP decomposition, and β = observed / predicted veiling (β = 1 means the prediction is right). The Ca II triplet is excluded: it is filled in by emission and changes about five times more than dilution allows.</p>
+</div>
+<div class="primer">
+<span class="label">Primer</span>
+<h4>Veiling in one line</h4>
+<p>In a continuum-normalised spectrum a line's depth is \(D = 1 - F/F_{\rm cont}\). Add featureless light making up a fraction \(f\) of the total continuum: the giant's lines are unchanged in absolute terms, but the continuum is higher, so every normalised depth becomes \((1-f)D\). The <em>changes</em> of \(f\) between epochs are what we measure; any constant veiling is absorbed into the normalisation \(A\).</p>
+</div>
+
+<figure>
+<div class="plate" style="max-width: 560px"><img src="fig_veiling.png" alt="RVS line-depth scale against the predicted hot fraction at 846–870 nm, with the fitted line close to the pure-dilution expectation."></div>
+<figcaption><b>Veiling.</b> β = 1.07 (+0.13/−0.14): consistent with the baseline prediction. Rival decompositions fail this test: A-star hot templates (β ≈ 2.1), the physical disc (β = 1.31 ± 0.16) and an extra cool blackbody (β ≈ 0).</figcaption>
+</figure>
+
+<div class="callout">
+<span class="label">New, not yet in the paper: Ca II emission moves with the white dwarf</span>
+<p>The Ca II triplet is excluded from the veiling test because it is filled in by emission. That emission is informative in its own right. Measured epoch by epoch (residual flux in the three lines after fitting each spectrum as a diluted copy of the median), its strength follows the hot-light fraction closely (r = 0.89 over 88 epochs), and its velocity centroid follows the <em>white dwarf's</em> orbital motion (Spearman 0.73, p ≈ 10<sup>−7</sup>, 40 epochs with clear emission), running somewhat redder than the WD at intermediate phases. The clearest single example is 2017 September 29, when the hot component was at its brightest of the mission (f<sub>hot</sub> ≈ 30 %, Gaia G ≈ 8.55, in AAVSO's seasonal gap): the emission is double-peaked, with peaks at −10 and +90 km s<sup>−1</sup> relative to the giant, symmetric about the WD's velocity (+37 km s<sup>−1</sup>), as expected from a rotating disc around it. Its strength is exactly what the hot fraction predicts; it is the <em>shape</em> that is unusually clean, because the WD and the giant are well separated in velocity at that phase. Gaia returned no RV for either spectrum that day. The paper's trailed-spectrum figure does not show this, because it averages epochs from different years in each orbital-phase bin.</p>
+</div>
+<figure>
+<div class="plate"><img src="fig_caii_2017.png" alt="Four panels: AAVSO and Gaia light curve 2015 to 2020 with 2017 September 3 and 29 marked; hot-light fraction and Ca II excess against time, tracking each other; RVS spectra of 2017 September 3 and 29 and the median, with strong double-peaked Ca II emission filling the line cores on September 29; residuals below."></div>
+<figcaption><b>The 2017 September 29 RVS spectra in context.</b> (a) Light curve during DR4, with 2017-09-03 (dotted) and 2017-09-29 (solid) marked. (b) Hot-light fraction (XP) and Ca II excess (RVS) against time. (c) Spectra in the giant's rest frame, each divided by its continuum; Ca II lines shaded. Below: data minus the diluted-median model, showing the double-peaked emission on September 29.</figcaption>
+</figure>
+<figure>
+<div class="plate" style="max-width: 460px"><img src="fig_caii_centroid.png" alt="Ca II emission centroid against the white dwarf's velocity relative to the giant for 40 epochs, rising along the one-to-one line, with 2017 September 29 on it."></div>
+<figcaption><b>Ca II emission follows the white dwarf.</b> Centroid of the Ca II emission (giant rest frame) against the WD's predicted velocity relative to the giant (for q = 0.72); point size scales with the emission strength and colour with f<sub>hot</sub>. Gaia's bursts sample only a few orbital phases.</figcaption>
+</figure>
+
+<h3><span class="num">2.6</span>The reddening</h3>
+<div class="col">
+<p>The decomposition depends on E(B−V), and published values range from 0.06 to 0.15. We measure it from the 2175 Å interstellar absorption bump in archival HST/STIS spectra (2022 March and September), fitting a power law (or a curved power law) times the Cardelli–O'Donnell extinction curve. In each wavelength bin, after masking emission lines, the continuum is the median of the remaining pixels: their distribution is symmetric, so a low percentile (used in an earlier version) would be biased low by an amount that depends on the signal-to-noise ratio. Forty distinct fit variants were tried (ranges, binning, plain or clipped median). Fits extending into the far UV are poor (the far-UV continuum is not a power law) and are discarded; the 25 acceptable fits give a median of 0.101. The adopted value is <strong>E(B−V) = 0.10 ± 0.02</strong>.</p>
+</div>
+<div class="primer">
+<span class="label">Primer</span>
+<h4>Extinction, E(B−V) and the 2175 Å bump</h4>
+<ul>
+  <li><strong>Dust dims and reddens.</strong> Interstellar dust removes \(A_\lambda\) magnitudes at wavelength λ: \(F_{\rm obs} = F_{\rm int}\,10^{-0.4A_\lambda}\). Blue light is absorbed more than red.</li>
+  <li><strong>Two numbers describe it.</strong> The colour excess \(E(B-V) = A_B - A_V\) measures the amount of dust. The extinction curve \(k(\lambda) = A_\lambda/E(B-V)\) gives the shape, which for diffuse Galactic dust is well described by Cardelli et al. (1989) with \(R_V = A_V/E(B-V) = 3.1\). So \(F_{\rm obs} = F_{\rm int}\,10^{-0.4\,E(B-V)\,k(\lambda)}\).</li>
+  <li><strong>The 2175 Å bump</strong> is a broad absorption feature in \(k(\lambda)\), thought to come from small carbon-rich grains. Its depth scales with \(E(B-V)\), so in an ultraviolet spectrum with a smooth intrinsic continuum it is a direct reddening meter, independent of assumptions about the star's optical colours.</li>
+  <li><strong>For T CrB,</strong> E(B−V) = 0.10 means \(A_V \approx 0.31\) mag and about 1 mag of extinction at 2175 Å.</li>
+</ul>
+</div>
+
+<figure>
+<div class="plate"><img src="uv_reddening.png" alt="HST/STIS ultraviolet spectra with the fitted reddened power law and the 2175 Å feature."></div>
+<figcaption><b>The 2175 Å bump</b> (paper Fig. 7).</figcaption>
+</figure>
+
+<h3><span class="num">2.7</span>From orbit to masses and lever arm</h3>
+<div class="col">
+<ul>
+  <li><strong>Giant's orbit:</strong> \(a_{\rm RG}\sin i = K_{\rm RG}P/2\pi\), so with \(i\) known, \(a_{\rm RG} = 0.554 \pm 0.008\) AU.</li>
+  <li><strong>Mass function:</strong> \(f(m) = PK_{\rm RG}^3/2\pi G = M_{\rm WD}^3\sin^3 i/(M_{\rm WD}+M_{\rm RG})^2 = 0.3345\) M☉, giving \(M_{\rm WD}^3/(M_{\rm WD}+M_{\rm RG})^2 = 0.439\) M☉. Gaia cannot separate the two masses, so \(M_{\rm WD}\) is quoted for literature giant masses.</li>
+  <li><strong>Photocentre shortfall:</strong> the photocentre orbit in AU is \(\alpha/\varpi = 0.426\) AU, smaller than the giant's. The shortfall
+  \[ a_{\rm RG} - \alpha/\varpi = \sum_j f_j\,(a_{\rm RG}-x_j) = \lambda\,f_{\rm hot}\,a_{\rm RG} = 0.129 \pm 0.023 \text{ AU} \]
+  gives \(\lambda = 1.11 \pm 0.22\) from the <em>size</em>, independently of the response.</li>
+  <li><strong>Note:</strong> this needs the orbit-fit parallax. The catalogue parallax is biased high by the orbit and would give a spuriously small shortfall.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================================================================ 3 -->
+<section id="decisions">
+<h2><span class="num">3</span>Decisions and dead ends</h2>
+<div class="col"><p>The decisions that shaped the result, what else was considered, and why the baseline choice was made. Every alternative was run; the numbers are in <span class="mono">RESULTS.md</span>.</p></div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Decision</th><th>Options considered</th><th>Choice</th><th>Justification</th></tr></thead>
+<tbody>
+<tr><td>Which CCD measurements</td><td>those used by the DR4 solution; all valid CCDs (adds 11 rejected transits)</td><td>DR4 selection</td><td>No difference: Δi = 0.1°, Δα &lt; 0.005 mas, Δϖ = 0.008 mas.</td></tr>
+<tr><td>Excess astrometric noise</td><td>inflate errors; model the cause</td><td>model it</td><td>Neighbouring stars are clean (0.02–0.07 mas), so the noise is specific to T CrB and has structure (colour, FoV).</td></tr>
+<tr><td>Chromatic term</td><td>none; fitted (quadratic in time, as in the frozen version); predicted from the XP spectra</td><td>predicted, no free parameters</td><td>ν<sub>eff</sub> is defined by the spectrum, which we have for every epoch; Gaia's own colour factor converts it to a shift. Confirmed CCD by CCD within the transits. A fitted time-dependent term implies a 0.13 µm<sup>−1</sup> swing in ν<sub>eff</sub>, which both the XP spectra and the CCD data rule out.</td></tr>
+<tr><td>Field-of-view terms</td><td>none; constant offset; per-FoV polynomials (orders 1–4); offsets + drift of the difference (orders 3–5)</td><td>offsets + 4th-order difference drift, separate floors</td><td>Highest marginalised likelihood; same parameter count as the frozen colour term but ΔlnL = +32; the drift is almost purely a difference between the FoVs. i = 65.7–67.2° across all alternatives; injection tests unbiased.</td></tr>
+<tr><td>Period, eccentricity</td><td>free; fixed</td><td>P fixed (Hinkle et al.), e = 0</td><td>Gaia alone gives a spurious e = 0.026 (not seen in simultaneous HERMES RVs); long-baseline RVs give e = 0.007.</td></tr>
+<tr><td>Parallax zero point</td><td>none; DR4 tentative bias</td><td>subtract Z = −0.056 mas</td><td>Standard DR4 recipe for this magnitude, colour and position.</td></tr>
+<tr><td>Ω convention</td><td>—</td><td>Gaia's</td><td>Verified by refitting six DR4 AstroSpectroSB1 binaries: catalogued Ω recovered to within 0.2° (2.7° for the most eccentric), with no 180° flips.</td></tr>
+<tr><td>Giant template</td><td>XSL library spectra; empirical family of nearby giants</td><td>empirical family, colour free</td><td>Only two XSL spectra were usable, and neither matched well. The family uses Gaia's own instrument; giant-to-giant scatter is propagated as the ±2 % systematic.</td></tr>
+<tr><td>Hot continuum</td><td>A-star templates; disc shapes with free normalisation; physical viscous disc; blackbody</td><td>blackbody</td><td>A-star templates fail the RVS test (β ≈ 2.1). A disc temperature profile with free normalisation has no physical basis. A physical disc needs Ṁ ≈ (6–7) × 10<sup>−7</sup> M☉ yr<sup>−1</sup>, above the steady-burning rate. The blackbody fits as well as the best disc shapes and passes the RVS test.</td></tr>
+<tr><td>Reddening</td><td>adopt a literature value (0.06–0.15); measure it</td><td>measure: 0.10 ± 0.02 (median UV continuum)</td><td>Literature values span a factor of 2.5, and f<sub>hot</sub> depends on it.</td></tr>
+<tr><td>Response λ</td><td>fixed at "all hot light at the WD" (1.5); free</td><td>free</td><td>Self-consistent. The response alone gives λ = 0.2–1.0 depending on the drift model; the size gives 1.1. Fixing λ changes i by only −0.6°.</td></tr>
+<tr><td>Light-curve photometry</td><td>ASAS-SN; AAVSO</td><td>AAVSO only, I band filtered</td><td>T CrB is at ASAS-SN's saturation limit. A few AAVSO observers' I data are offset by 0.4–1.2 mag with no counterpart in their V.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout warn">
+<span class="label">What did not work, or was ruled out</span>
+<ul>
+  <li><strong>The DR4 catalogue solution.</strong> It treats T CrB as a single star; part of the orbit leaks into its parallax (1.174 against our 1.100 mas).</li>
+  <li><strong>Empirical A-star templates for the hot light.</strong> These give f<sub>hot</sub> ≈ 12 % but underpredict the RVS veiling by a factor of 2.</li>
+  <li><strong>A physical steady-state disc.</strong> It fits the spectra no better and needs an implausibly high accretion rate, so the optical hot light is not viscous disc light.</li>
+  <li><strong>A second, cool blackbody (2500–5000 K).</strong> It improves the XP fit and raises f<sub>hot</sub> to 30–36 %. But the RVS lines ignore its large epoch-to-epoch swings (β ≈ 0), so it is absorbing template mismatch, not real light.</li>
+  <li><strong>Gate changes as the source of the systematics.</strong> Tested and excluded (Δχ² = 2.1 for a gate-4 offset).</li>
+  <li><strong>A fitted, time-dependent colour term</strong> (the frozen version). It absorbed most of the excess noise, but only because the transit-averaged colour factor mostly labels the field of view; it was fitting the FoV drift. The colour error measured within the transits is small and follows the XP prediction.</li>
+  <li><strong>Gaia-only eccentricity.</strong> The DR4 RVs alone give e = 0.026, which is spurious; it is likely jitter correlated with the observing bursts.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================================================================ 4 -->
+<section id="results">
+<h2><span class="num">4</span>Results, and what they mean</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Quantity</th><th class="num">This work</th><th>Previously / expected</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>K<sub>RG</sub></td><td class="num">24.21 ± 0.09 km s<sup>−1</sup></td><td>eight decades of ground-based RVs</td><td>excellent agreement, from Gaia RVs alone</td></tr>
+<tr><td>Inclination i</td><td class="num">66.0 ± 1.7°</td><td>55.1° (Hinkle et al., Gaia-distance solution); 50° (their free-parallax solution); 60 ± 5° (Belczyński &amp; Mikołajewska); ≈ 67° (Stanishev et al., assumed)</td><td>10.9° (≈ 6σ) above Hinkle; their free-parallax solution ruled out</td></tr>
+<tr><td>Parallax, distance</td><td class="num">1.100 ± 0.016 mas, 909 ± 13 pc</td><td>DR4 catalogue 1.174 ± 0.019 mas (852 pc)</td><td>catalogue biased by the orbit (2.9σ), 6 % too close</td></tr>
+<tr><td>E(B−V)</td><td class="num">0.10 ± 0.02</td><td>0.06–0.15; IUE 0.15</td><td>low; IUE at the upper edge</td></tr>
+<tr><td>Hot fraction (G)</td><td class="num">21 ± 2 %</td><td>"giant dominates redward of B by orders of magnitude" (Schaefer 2023); significant disc light (Munari et al. 2025)</td><td>substantial and variable (13 → 25 → 19 %)</td></tr>
+<tr><td>M<sub>WD</sub> for M<sub>RG</sub> = 0.69 / 0.93 / 1.12 M☉</td><td class="num">1.13 / 1.30 / 1.41 M☉</td><td>Hinkle: 1.37 M☉ with a 0.69 M☉ giant</td><td>Hinkle's solution inconsistent with our i; a near-Chandrasekhar WD needs M<sub>RG</sub> = 1.05 ± 0.05 M☉</td></tr>
+<tr><td>λ from the size</td><td class="num">1.11 ± 0.22</td><td>WD: 1.61–1.79; centre of mass: 1</td><td>2.2–3.1σ below the WD value; robust to the drift model (1.06–1.18)</td></tr>
+<tr><td>λ from the response</td><td class="num">0.21 (+0.48/−0.60)</td><td>same</td><td>2.9–3.3σ below the WD value, but model-dependent (0.2–1.0 across drift models)</td></tr>
+<tr><td>λ combined</td><td class="num">0.98 ± 0.20</td><td>same</td><td>3.1–4.0σ below the WD value</td></tr>
+<tr><td>Eclipses</td><td class="num">—</td><td>no UV eclipses observed; hot spot on a 58 R☉ disc never eclipsed (Munari et al.)</td><td>WD uneclipsed (limit 2.4–3.1σ above our i); a 58 R☉ disc rim would be grazed unless the disc is ≲ 40 R☉</td></tr>
+</tbody>
+</table>
+</div>
+
+<figure>
+<div class="plate"><img src="fig_lambda.png" alt="Left: photocentre orbit size in five bins of hot fraction compared with lines for lambda 0, 1, 0.21 and 1.72. Right: posterior distributions of lambda from the response, centred near 0.2, and from the size, centred near 1.1, with the WD range at 1.61 to 1.79."></div>
+<figcaption><b>Where is the hot light?</b> (a) The <em>response</em>: transits binned by hot fraction, with the orbit size fitted in each bin (all other parameters fixed at the baseline). Hot light at the WD would make the orbit shrink steeply (blue); at the giant, not at all (red). The data follow a shallow slope (λ ≈ 0.2, but with a large uncertainty that also depends on how the FoV drift is modelled). (b) The two measurements of λ: from the response (grey) and from the <em>size</em> via the shortfall (orange). Both lie below the WD range (blue band); the size, the more robust of the two, sits near the centre of mass.</figcaption>
+</figure>
+
+<figure>
+<div class="plate"><img src="rv.png" alt="Gaia epoch radial velocities folded on the orbital period, with the literature RVs and the fitted curve."></div>
+<figcaption><b>The RV orbit</b> (paper Fig. 2). Gaia's own RVs give K<sub>RG</sub> = 24.21 ± 0.09 km s<sup>−1</sup>, in line with the literature compilation.</figcaption>
+</figure>
+
+<div class="col">
+<h3>What it means</h3>
+<ul>
+  <li><strong>The inclination is now measured, not inferred.</strong> It depends on no assumption about the giant's rotation, Roche-lobe filling, distance or the WD mass. It lies between the indirect estimates, far from the 55° that underpins the most recent mass solution.</li>
+  <li><strong>The masses now hinge on the giant.</strong> At i ≈ 66°, a WD at 1.37 M☉ requires a giant of about 1.05 M☉. A 0.69 M☉ giant would imply a WD of only about 1.13 M☉. Gaia cannot decide between these; the giant's mass now carries the SN Ia question.</li>
+  <li><strong>Use the orbit-fit distance.</strong> The DR4 catalogue distance is 6 % too short because the single-star solution absorbs part of the orbit. Anything that uses T CrB's luminosity should use 909 pc.</li>
+  <li><strong>The hot component is a big part of the optical light,</strong> about 21 % in G and varying by a factor of two, and it is well described by optically thick gas at about 9000 K with a size of a few solar radii. A steady viscous disc cannot produce it at a sensible accretion rate.</li>
+  <li><strong>The hot light is probably not centred on the WD.</strong> Two largely independent handles (the orbit's size and its response to the changing hot fraction) both put its light-weighted centre well below the WD value; the size, the more robust one, puts it near the centre of mass. Each alone is 2–3σ, combined 3–4σ, so this is a well-supported hint rather than a firm result.</li>
+  <li><strong>No eclipse conflict.</strong> At 66° the WD and inner disc are not eclipsed, consistent with the UV data. The outer rim of a large (58 R☉) disc would be grazed, which argues for a smaller disc or a different hot-spot location.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================================================================ 5 -->
+<section id="scrutiny">
+<h2><span class="num">5</span>Where to push, as a co-author</h2>
+<div class="col">
+<p>The analysis and most of the text were produced by an AI model (Claude) under human direction, and the baseline changed several times in the last days before freezing, and twice more since (section 2.2 and the reddening; see <span class="mono">CHANGES_SINCE_FREEZE.md</span>). These are the places where expert scrutiny is most valuable.</p>
+<ul>
+  <li><strong>The astrometric systematics.</strong> The colour error is now predicted from physics and checked CCD by CCD, so it is on solid ground. The field-of-view drift is not: it is modelled empirically (a 4th-order polynomial). It moves i by about 3°. Gaia's own papers point to the most likely cause, DR4's colour calibration, which is fitted separately per field of view and time interval (section 2.2), but neither paper documents a source-specific drift like T CrB's. Is the hypothesis right, and would DPAC be able to confirm it? Is there a better physical model for it?</li>
+  <li><strong>The Ca II emission</strong> (section 2.5, new). It moves with the white dwarf and is double-peaked on 2017 September 29. Is this worth a paragraph in the paper, given the paper's argument that most of the hot light is centred near the centre of mass rather than on the WD? (The Ca II lines are a small part of the hot light.)</li>
+  <li><strong>The hot-light location.</strong> The size-based λ depends on the absolute f<sub>hot</sub> (±10 %), the parallax and a<sub>RG</sub>, but not much on the drift model. The response-based λ depends strongly on the drift model (0.2–1.0), because the drift and the hot fraction both vary smoothly over the mission. The giant's own light centre may be offset from its centre of mass (Roche elongation, gravity darkening, irradiation), which the paper mentions but does not model. How hard should the paper push this result?</li>
+  <li><strong>The XP decomposition is model-limited</strong> (χ²/pixel ≈ 10). The f<sub>hot</sub> error is dominated by giant-to-giant template differences. The physical picture of a 9000 K emitter of a few R☉ centred between the WD and the centre of mass is unusual.</li>
+  <li><strong>Literature comparisons.</strong> The inclination and mass statements against Hinkle et al., Munari et al., Stanishev et al. and Schaefer are worth checking against the original papers.</li>
+  <li><strong>Reproducibility.</strong> Every number in the paper was audited against the result files on 5 December 2026 and again for the current version on 6 December, and each script is listed in the repository README. Spot-checking a few numbers yourself is the quickest way to build trust in the pipeline.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================================================================ 6 -->
+<section id="glossary">
+<h2><span class="num">6</span>Glossary</h2>
+<dl class="gloss">
+  <dt>AL / AC</dt><dd>Along-scan / across-scan: directions on the focal plane relative to Gaia's scan.</dd>
+  <dt>Abscissa \(w_k\)</dt><dd>The along-scan position of the image centroid in transit k, relative to a reference position (mas).</dd>
+  <dt>AGIS</dt><dd>Astrometric Global Iterative Solution, the DR4 astrometric pipeline; "used by AGIS" marks the CCDs and transits it accepted.</dd>
+  <dt>Basic angle</dt><dd>The 106.5° between Gaia's two lines of sight. A change in it shifts the two fields of view in opposite directions along the scan.</dd>
+  <dt>Colour factor</dt><dd>The published derivative of each CCD's centroid with respect to the effective wavenumber; times Δν<sub>eff</sub> it gives the chromatic shift.</dd>
+  <dt>ν<sub>eff</sub></dt><dd>Effective wavenumber: the photon-weighted mean of 1/λ over the BP and RP passbands (µm<sup>−1</sup>), a measure of colour used to correct the image centroid.</dd>
+  <dt>FoV</dt><dd>Field of view; Gaia's preceding and following telescopes.</dd>
+  <dt>Gate</dt><dd>A readout mode that shortens the integration for bright stars.</dd>
+  <dt>Photocentre</dt><dd>The light-weighted mean position of all emitting components.</dd>
+  <dt>α, λ</dt><dd>Size of the photocentre orbit at the mean hot fraction; its response to changes of the hot fraction (lever arm in units of a<sub>RG</sub>).</dd>
+  <dt>Thiele–Innes constants</dt><dd>A, B, F, G: a linear reparametrisation of (α, i, Ω, ω) for the projected orbit.</dd>
+  <dt>XP</dt><dd>The BP and RP low-resolution prism spectra.</dd>
+  <dt>RVS</dt><dd>Gaia's radial-velocity spectrograph (846–870 nm).</dd>
+  <dt>f<sub>hot</sub></dt><dd>Fraction of the G-band light from the hot component (everything except the giant).</dd>
+  <dt>β</dt><dd>Observed / predicted veiling of the RVS absorption lines.</dd>
+  <dt>RUWE</dt><dd>Renormalised unit weight error of the catalogue's single-star solution; values above about 1.4 suggest unmodelled motion, such as a binary orbit.</dd>
+  <dt>Z</dt><dd>The DR4 tentative parallax bias (zero point), subtracted from the fitted parallax.</dd>
+</dl>
+</section>
+</div>

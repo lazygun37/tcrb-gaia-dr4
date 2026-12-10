@@ -1,0 +1,89 @@
+/home/christian/Desktop/Research/Triples/DR4/tcrb_paper/scripts/xpfwd.py:120: RuntimeWarning: overflow encountered in expm1
+  return 2 * H * C ** 2 / l ** 5 / np.expm1(H * C / (l * KB * T)) * 1e-9
+c=2.300 T_eff~3777 chi2/pix=32.083
+c=2.325 T_eff~3766 chi2/pix=29.392
+c=2.350 T_eff~3755 chi2/pix=26.885
+c=2.375 T_eff~3744 chi2/pix=24.565
+c=2.400 T_eff~3733 chi2/pix=22.432
+c=2.425 T_eff~3722 chi2/pix=20.485
+c=2.450 T_eff~3711 chi2/pix=18.726
+c=2.475 T_eff~3700 chi2/pix=17.152
+c=2.500 T_eff~3689 chi2/pix=15.762
+c=2.525 T_eff~3678 chi2/pix=14.552
+c=2.550 T_eff~3667 chi2/pix=13.514
+c=2.575 T_eff~3656 chi2/pix=12.638
+c=2.600 T_eff~3645 chi2/pix=11.916
+c=2.625 T_eff~3634 chi2/pix=11.340
+c=2.650 T_eff~3623 chi2/pix=10.903
+c=2.675 T_eff~3612 chi2/pix=10.597
+c=2.700 T_eff~3601 chi2/pix=10.416
+c=2.725 T_eff~3590 chi2/pix=10.352
+c=2.750 T_eff~3580 chi2/pix=10.403
+c=2.775 T_eff~3569 chi2/pix=10.561
+c=2.800 T_eff~3558 chi2/pix=10.825
+c=2.825 T_eff~3547 chi2/pix=11.191
+c=2.850 T_eff~3536 chi2/pix=11.656
+c=2.875 T_eff~3525 chi2/pix=12.216
+c=2.900 T_eff~3514 chi2/pix=12.868
+c=2.925 T_eff~3503 chi2/pix=13.609
+c=2.950 T_eff~3492 chi2/pix=14.437
+c=2.975 T_eff~3481 chi2/pix=15.350
+c=3.000 T_eff~3470 chi2/pix=16.344
+c=3.025 T_eff~3459 chi2/pix=17.418
+c=3.050 T_eff~3448 chi2/pix=18.567
+c=3.075 T_eff~3437 chi2/pix=19.788
+c=3.100 T_eff~3426 chi2/pix=21.079
+c=3.125 T_eff~3415 chi2/pix=22.435
+c=3.150 T_eff~3404 chi2/pix=23.855
+{
+ "tag": "phys_rtidal",
+ "E_BV": 0.08,
+ "m_wd": 1.27,
+ "r_wd_km": 3190.827465037633,
+ "r_out_rsun": 75.0,
+ "incl": 67.6,
+ "dist_pc": 904.0,
+ "prior_teff": 3460.0,
+ "prior_sig": 100.0,
+ "c_ml": 2.725,
+ "c_map": 2.725,
+ "c_mean": 2.725,
+ "c_sd": 3.677927705097527e-11,
+ "teff_ml": 3590.45,
+ "teff_map": 3590.45,
+ "chi2_per_pix": 10.352480492866517,
+ "reduced_chi2": 11.326831598077483,
+ "f_hot_flux_weighted": 0.16869263091242293,
+ "f_hot_pc": [
+  0.1284,
+  0.1678,
+  0.2059
+ ],
+ "f_disc_median": 0.12587903152574403,
+ "f_nebular_median": 0.012435739461787339,
+ "f_lines_median": 0.027803218528922917,
+ "mdot_msun_yr_pc": [
+  3.7732615551997895e-07,
+  6.309573444802717e-07,
+  8.912509381338607e-07
+ ],
+ "mdot_by_year": {
+  "2014": -6.65,
+  "2015": -6.47,
+  "2016": -6.05,
+  "2017": -6.12,
+  "2018": -6.25,
+  "2019": -6.32,
+  "2020": -6.27
+ },
+ "f_hot_by_year": {
+  "2014": 0.091,
+  "2015": 0.1223,
+  "2016": 0.2056,
+  "2017": 0.1869,
+  "2018": 0.1666,
+  "2019": 0.1481,
+  "2020": 0.1578
+ },
+ "n_mdot_at_grid_edge": 0
+}

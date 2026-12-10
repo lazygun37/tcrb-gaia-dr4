@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+
+# Large MCMC outputs (regenerable with tcrb_paper/scripts/joint_fit.py) ...
+tcrb_paper/results/chain_*.npy
+tcrb_paper/results/derived_*.parquet
+tcrb_paper/results/xp_resid_*.npy
+# ... except the fits the paper's figures and tables are built from (each < 5 MB):
+# the adopted baseline (xpfix_badrift4_fdxp) and the frozen-draft baseline (fixP_chrom2_fdxp_fov)
+!tcrb_paper/results/chain_xpfix_badrift4_fdxp.npy
+!tcrb_paper/results/derived_xpfix_badrift4_fdxp.parquet
+!tcrb_paper/results/chain_fixP_chrom2_fdxp_fov.npy
+!tcrb_paper/results/derived_fixP_chrom2_fdxp_fov.parquet
+
+# Paper source (separate Overleaf git repository, cloned locally as tcrb_paper/overleaf/)
+tcrb_paper/overleaf/
+
+# Raw or regenerable downloads (see tcrb_paper/README.md)
+tcrb_paper/literature/
+tcrb_paper/data/hst/
+tcrb_paper/data/xsl/*.fits
+tcrb_paper/data/xpcal/xp_response_dr4.npz
+tcrb_paper/data/nss_two_body_region20.parquet
+lightcurves/raw/

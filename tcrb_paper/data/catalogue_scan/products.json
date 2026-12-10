@@ -1,0 +1,662 @@
+{
+ "GaiaSource": {
+  "n_files": 2813,
+  "partitioned": true,
+  "GB": 580.657
+ },
+ "GaiaSourceWithRv": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 28.679
+ },
+ "SpuriousSignal": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 179.748
+ },
+ "All-source/AllSourceAstrometry": {
+  "n_files": 2817,
+  "partitioned": true,
+  "GB": 604.462
+ },
+ "All-source/AllSourceFlags": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 43.574
+ },
+ "All-source/AllSourceMatch": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 2.914
+ },
+ "All-source/AllSourcePhotometry": {
+  "n_files": 3409,
+  "partitioned": true,
+  "GB": 748.95
+ },
+ "All-source/AllSourceRvs": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 26.846
+ },
+ "All-source/CrowdedFieldSourceEnvironmentMatch": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.027
+ },
+ "Astrophysical_parameters/ApChem": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 1.482
+ },
+ "Astrophysical_parameters/ApClass": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 103.227
+ },
+ "Astrophysical_parameters/ApClassIr": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 28.85
+ },
+ "Astrophysical_parameters/ApEmission": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 4.4
+ },
+ "Astrophysical_parameters/ApHot": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 1.044
+ },
+ "Astrophysical_parameters/ApRvs": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 9.673
+ },
+ "Astrophysical_parameters/ApRvsEpoch": {
+  "n_files": 1556,
+  "partitioned": true,
+  "GB": 0.15
+ },
+ "Astrophysical_parameters/ApXp": {
+  "n_files": 2000,
+  "partitioned": true,
+  "GB": 295.391
+ },
+ "Astrophysical_parameters/ApXpEpoch": {
+  "n_files": 1167,
+  "partitioned": true,
+  "GB": 0.017
+ },
+ "Astrophysical_parameters/ApXpSupp": {
+  "n_files": 3020,
+  "partitioned": true,
+  "GB": 637.84
+ },
+ "Astrophysical_parameters/InterstellarMediumParams": {
+  "n_files": 2,
+  "partitioned": false,
+  "GB": 0.165
+ },
+ "Astrophysical_parameters/InterstellarMediumSpectra": {
+  "n_files": 28,
+  "partitioned": false,
+  "GB": 2.799
+ },
+ "Astrophysical_parameters/McmcSamplesGspPhot": {
+  "n_files": 31422,
+  "partitioned": true,
+  "GB": 9136.955
+ },
+ "Astrophysical_parameters/OaNeuronInformation": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Astrophysical_parameters/OaNeuronXpSpectra": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Astrophysical_parameters/TotalGalacticExtinctionMap": {
+  "n_files": 6,
+  "partitioned": false,
+  "GB": 0.303
+ },
+ "Astrophysical_parameters/TotalGalacticExtinctionMapOpt": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.025
+ },
+ "Astrophysical_parameters/TrainingSourcesDsc": {
+  "n_files": 5,
+  "partitioned": false,
+  "GB": 0.008
+ },
+ "Astrophysical_parameters/TrainingSourcesUcaOa": {
+  "n_files": 34,
+  "partitioned": false,
+  "GB": 0.057
+ },
+ "Astrophysical_parameters/UcaNeuronInformation": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Astrophysical_parameters/UcaNeuronXpSpectra": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Auxiliary/BamObservation": {
+  "n_files": 7973,
+  "partitioned": false,
+  "GB": 2276.34
+ },
+ "Auxiliary/CommandedScanLaw": {
+  "n_files": 9,
+  "partitioned": false,
+  "GB": 0.977
+ },
+ "Auxiliary/GaiaGap": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Auxiliary/GbotObservation": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Auxiliary/OnboardDetectionAfXp": {
+  "n_files": 7669,
+  "partitioned": false,
+  "GB": 1809.695
+ },
+ "Auxiliary/OnboardDetectionRvs": {
+  "n_files": 1996,
+  "partitioned": false,
+  "GB": 139.538
+ },
+ "Bright_stars/BrightSourceAstrometry": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Bright_stars/BrightSourceEpochAstrometry": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Cross_match/Dr3Neighbourhood": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 27.78
+ },
+ "Crowded_fields/CrowdedFieldCoverageMap": {
+  "n_files": 9,
+  "partitioned": true,
+  "GB": 0.0
+ },
+ "Crowded_fields/CrowdedFieldEpochAstrometry": {
+  "n_files": 168,
+  "partitioned": true,
+  "GB": 45.08
+ },
+ "Crowded_fields/CrowdedFieldEpochPhotometry": {
+  "n_files": 238,
+  "partitioned": true,
+  "GB": 14.291
+ },
+ "Crowded_fields/CrowdedFieldImage": {
+  "n_files": 12314,
+  "partitioned": true,
+  "GB": 579.181
+ },
+ "Crowded_fields/CrowdedFieldImageSummary": {
+  "n_files": 9,
+  "partitioned": true,
+  "GB": 0.003
+ },
+ "Crowded_fields/CrowdedFieldSource": {
+  "n_files": 38,
+  "partitioned": true,
+  "GB": 4.946
+ },
+ "Extra-galactic/GalaxyCandidates": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 1.052
+ },
+ "Extra-galactic/GalaxyMorphologyInputList": {
+  "n_files": 1363,
+  "partitioned": true,
+  "GB": 0.046
+ },
+ "Extra-galactic/GravLensCombination": {
+  "n_files": 1577,
+  "partitioned": true,
+  "GB": 0.13
+ },
+ "Extra-galactic/GravLensComponent": {
+  "n_files": 1764,
+  "partitioned": true,
+  "GB": 0.701
+ },
+ "Extra-galactic/GravLensInputList": {
+  "n_files": 1764,
+  "partitioned": true,
+  "GB": 0.04
+ },
+ "Extra-galactic/GravLensObservation": {
+  "n_files": 1944,
+  "partitioned": true,
+  "GB": 19.569
+ },
+ "Extra-galactic/GravLensOutlier": {
+  "n_files": 1763,
+  "partitioned": true,
+  "GB": 1.972
+ },
+ "Extra-galactic/GravLensRedshift": {
+  "n_files": 1764,
+  "partitioned": true,
+  "GB": 0.532
+ },
+ "Extra-galactic/GravLensXpMeanSpectrum": {
+  "n_files": 1577,
+  "partitioned": true,
+  "GB": 49.537
+ },
+ "Extra-galactic/QsoCandidates": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 0.594
+ },
+ "Extra-galactic/QsoMorphologyInputList": {
+  "n_files": 1762,
+  "partitioned": true,
+  "GB": 0.037
+ },
+ "Golden_sample/EpochAstrometryGoldenSample": {
+  "n_files": 12435,
+  "partitioned": true,
+  "GB": 3534.737
+ },
+ "Golden_sample/EpochImageGoldenSample": {
+  "n_files": 41163,
+  "partitioned": true,
+  "GB": 12018.091
+ },
+ "Golden_sample/EpochPhotometryCcdGoldenSample": {
+  "n_files": 5225,
+  "partitioned": true,
+  "GB": 1303.014
+ },
+ "Golden_sample/XpEpochCrowdingGoldenSample": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 39.909
+ },
+ "Golden_sample/XpEpochSpectrumGoldenSample": {
+  "n_files": 23173,
+  "partitioned": true,
+  "GB": 7213.583
+ },
+ "Non-single_stars/NssAccelerationAstro": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 1.159
+ },
+ "Non-single_stars/NssAccelerationAstroSupp": {
+  "n_files": 1379,
+  "partitioned": true,
+  "GB": 0.051
+ },
+ "Non-single_stars/NssEpochFlags": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 19.405
+ },
+ "Non-single_stars/NssMasses": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 0.155
+ },
+ "Non-single_stars/NssMassesSupp": {
+  "n_files": 1722,
+  "partitioned": true,
+  "GB": 0.021
+ },
+ "Non-single_stars/NssMultipleOrbits": {
+  "n_files": 1477,
+  "partitioned": true,
+  "GB": 0.115
+ },
+ "Non-single_stars/NssMultipleOrbitsSupp": {
+  "n_files": 563,
+  "partitioned": true,
+  "GB": 0.038
+ },
+ "Non-single_stars/NssMultiplicity": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 2.224
+ },
+ "Non-single_stars/NssNonLinearSpectro": {
+  "n_files": 1758,
+  "partitioned": true,
+  "GB": 0.051
+ },
+ "Non-single_stars/NssResolvedPair": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 8.258
+ },
+ "Non-single_stars/NssResolvedPairSupp": {
+  "n_files": 1406,
+  "partitioned": true,
+  "GB": 0.083
+ },
+ "Non-single_stars/NssTwoBodyOrbit": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 2.63
+ },
+ "Non-single_stars/NssTwoBodyOrbitSupp": {
+  "n_files": 1732,
+  "partitioned": true,
+  "GB": 0.124
+ },
+ "Non-single_stars/NssVimFl": {
+  "n_files": 1280,
+  "partitioned": true,
+  "GB": 0.027
+ },
+ "Non-single_stars/OpticalPair": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 0.19
+ },
+ "Performance_verification/AsteroidFamilyProperElements": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.002
+ },
+ "Performance_verification/AstrometricSatelliteDetections": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Performance_verification/AstrometricSatellitePhysModel": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Performance_verification/BhTwoBodyOrbit": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Performance_verification/GaiaExoplanetCandidates": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Performance_verification/Gbms": {
+  "n_files": 30,
+  "partitioned": false,
+  "GB": 10.181
+ },
+ "Performance_verification/GbmsMultiples": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.103
+ },
+ "Performance_verification/GbmsSelectionFunction": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.008
+ },
+ "Performance_verification/LmcSmcMembers": {
+  "n_files": 25,
+  "partitioned": false,
+  "GB": 4.032
+ },
+ "Performance_verification/M31M33Members": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.032
+ },
+ "Performance_verification/NearestStarsDynamics": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.001
+ },
+ "Performance_verification/NssOrbitalAlternativeValidationCriteriaK1A0": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.01
+ },
+ "Performance_verification/NssOrbitalAlternativeValidationCriteriaK1A23": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.001
+ },
+ "Performance_verification/NssOrbitalAlternativeValidationCriteriaK2A0": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.001
+ },
+ "Performance_verification/OnboardSsoAfDetection": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.731
+ },
+ "Performance_verification/ResolvedPairOrbit": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Performance_verification/RvCombinedOrbitalSolutions": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Performance_verification/RvConstrainedMultipleSystems": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Performance_verification/RvConstrainedSingleSystems": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Photometry/EpochPhotometry": {
+  "n_files": 33470,
+  "partitioned": true,
+  "GB": 7074.789
+ },
+ "Photometry/SyntheticPhotometryGspc": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 56.638
+ },
+ "Reference_frame/FrameRotatorSource": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.012
+ },
+ "Reference_frame/GaiaCrf4": {
+  "n_files": 16,
+  "partitioned": false,
+  "GB": 0.053
+ },
+ "Reference_frame/GaiaCrf4ExternalNames": {
+  "n_files": 99,
+  "partitioned": false,
+  "GB": 0.154
+ },
+ "Science_Alerts/AlertsMixedinSourceids": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Science_Alerts/ScienceAlerts": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Science_Alerts/SsoAlerts": {
+  "n_files": 1,
+  "partitioned": false,
+  "GB": 0.0
+ },
+ "Source_environment/GaiaSourceEnvironment": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 25.764
+ },
+ "Source_environment/ResidualImage": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 342.428
+ },
+ "Spectroscopy/RvsEpochParametersDouble": {
+  "n_files": 1684,
+  "partitioned": true,
+  "GB": 0.113
+ },
+ "Spectroscopy/RvsEpochParametersSingle": {
+  "n_files": 2160,
+  "partitioned": true,
+  "GB": 319.531
+ },
+ "Spectroscopy/RvsMeanSpectrum": {
+  "n_files": 6535,
+  "partitioned": true,
+  "GB": 1772.526
+ },
+ "Spectroscopy/RvsTransitDescription": {
+  "n_files": 1861,
+  "partitioned": true,
+  "GB": 173.298
+ },
+ "Spectroscopy/RvsTwoBodyOrbit": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 0.083
+ },
+ "Spectroscopy/XpContinuousMeanSpectrum": {
+  "n_files": 139567,
+  "partitioned": true,
+  "GB": 20978.976
+ },
+ "Spectroscopy/XpSummary": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 54.035
+ },
+ "Variability/VariAgn": {
+  "n_files": 758,
+  "partitioned": true,
+  "GB": 0.187
+ },
+ "Variability/VariCepheid": {
+  "n_files": 1537,
+  "partitioned": true,
+  "GB": 0.114
+ },
+ "Variability/VariClassifierFeature": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 38.514
+ },
+ "Variability/VariClassifierResult": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 34.189
+ },
+ "Variability/VariCompactCompanion": {
+  "n_files": 1258,
+  "partitioned": true,
+  "GB": 0.022
+ },
+ "Variability/VariEclipsingBinary": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 0.4
+ },
+ "Variability/VariEpochFlags": {
+  "n_files": 1870,
+  "partitioned": true,
+  "GB": 156.309
+ },
+ "Variability/VariFlaringStar": {
+  "n_files": 1770,
+  "partitioned": true,
+  "GB": 0.094
+ },
+ "Variability/VariGvdClassifierFeature": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 27.382
+ },
+ "Variability/VariLongPeriodVariable": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 0.44
+ },
+ "Variability/VariMicrolensing": {
+  "n_files": 578,
+  "partitioned": true,
+  "GB": 0.023
+ },
+ "Variability/VariPlanetaryTransit": {
+  "n_files": 585,
+  "partitioned": true,
+  "GB": 0.004
+ },
+ "Variability/VariPmsOscillator": {
+  "n_files": 100,
+  "partitioned": true,
+  "GB": 0.001
+ },
+ "Variability/VariRadVelStatistics": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 1.101
+ },
+ "Variability/VariRotationModulation": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 28.39
+ },
+ "Variability/VariRrlyrae": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 0.188
+ },
+ "Variability/VariShortTimescale": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 0.225
+ },
+ "Variability/VariSummary": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 134.98
+ },
+ "Variability/VariUnsupervised": {
+  "n_files": 1788,
+  "partitioned": true,
+  "GB": 15.147
+ },
+ "Variability/VariYso": {
+  "n_files": 1605,
+  "partitioned": true,
+  "GB": 0.021
+ }
+}

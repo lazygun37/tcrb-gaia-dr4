@@ -1,0 +1,3 @@
+{'n_epochs_rvs': 89, 'n_rv_from_orbit': 2, 'n_pixels': 94, 'only_ca': False, 'ca_half_nm': 1.5, 'mask_pni': True, 'min_depth': 0.03, 'depth_scale_range_5_95': [0.944, 1.076], 'depth_scale_median_err': 0.01617634632927868}
+bb_E0.10           sed_846_870  n=83 fG=0.207 f_rvs=0.064 beta=1.03 +0.14 -0.14 corr=1.12 tau=0.032 rho=-0.48 p=4.0e-06
+bb_E0.10           instr_f860   n=83 fG=0.207 f_rvs=0.065 beta=0.93 +0.13 -0.12 corr=1.08 tau=0.033 rho=-0.48 p=4.0e-06

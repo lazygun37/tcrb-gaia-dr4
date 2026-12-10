@@ -1,0 +1,8 @@
+2026-12-02 20:46:46,340 cdn: EpochAstrometryGoldenSample: 6 files checked, 230 rows in range
+2026-12-02 20:46:46,340 EpochAstrometryGoldenSample: 230 rows
+2026-12-02 20:46:46,504 cdn: BrightSourceEpochAstrometry: 1 files checked, 0 rows in range
+2026-12-02 20:46:46,509 BrightSourceEpochAstrometry: 0 rows
+2026-12-02 20:46:51,007 cdn: XpEpochSpectrumGoldenSample: 11 files checked, 227 rows in range
+2026-12-02 20:46:51,007 XpEpochSpectrumGoldenSample: 227 rows
+2026-12-02 20:46:52,341 cdn: EpochPhotometryCcdGoldenSample: 3 files checked, 227 rows in range
+2026-12-02 20:46:52,343 EpochPhotometryCcdGoldenSample: 227 rows

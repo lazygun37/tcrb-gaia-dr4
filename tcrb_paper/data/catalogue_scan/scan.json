@@ -1,0 +1,505 @@
+{
+ "GaiaSource": {
+  "status": "ok",
+  "rows": 1
+ },
+ "GaiaSourceWithRv": {
+  "status": "ok",
+  "rows": 1
+ },
+ "SpuriousSignal": {
+  "status": "ok",
+  "rows": 1
+ },
+ "All-source/AllSourceAstrometry": {
+  "status": "ok",
+  "rows": 1
+ },
+ "All-source/AllSourceFlags": {
+  "status": "ok",
+  "rows": 1
+ },
+ "All-source/AllSourceMatch": {
+  "status": "ok",
+  "rows": 0
+ },
+ "All-source/AllSourcePhotometry": {
+  "status": "ok",
+  "rows": 1
+ },
+ "All-source/AllSourceRvs": {
+  "status": "ok",
+  "rows": 1
+ },
+ "All-source/CrowdedFieldSourceEnvironmentMatch": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Astrophysical_parameters/ApChem": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Astrophysical_parameters/ApClass": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Astrophysical_parameters/ApClassIr": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Astrophysical_parameters/ApEmission": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Astrophysical_parameters/ApHot": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Astrophysical_parameters/ApRvs": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Astrophysical_parameters/ApRvsEpoch": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Astrophysical_parameters/ApXp": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Astrophysical_parameters/ApXpEpoch": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Astrophysical_parameters/ApXpSupp": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Astrophysical_parameters/InterstellarMediumParams": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Astrophysical_parameters/InterstellarMediumSpectra": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Astrophysical_parameters/McmcSamplesGspPhot": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Astrophysical_parameters/OaNeuronInformation": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Astrophysical_parameters/OaNeuronXpSpectra": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Astrophysical_parameters/TotalGalacticExtinctionMap": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Astrophysical_parameters/TotalGalacticExtinctionMapOpt": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Astrophysical_parameters/TrainingSourcesDsc": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Astrophysical_parameters/TrainingSourcesUcaOa": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Astrophysical_parameters/UcaNeuronInformation": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Astrophysical_parameters/UcaNeuronXpSpectra": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Auxiliary/BamObservation": {
+  "status": "skipped: 7973 unpartitioned files"
+ },
+ "Auxiliary/CommandedScanLaw": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Auxiliary/GaiaGap": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Auxiliary/GbotObservation": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Auxiliary/OnboardDetectionAfXp": {
+  "status": "skipped: 7669 unpartitioned files"
+ },
+ "Auxiliary/OnboardDetectionRvs": {
+  "status": "skipped: 1996 unpartitioned files"
+ },
+ "Bright_stars/BrightSourceAstrometry": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Bright_stars/BrightSourceEpochAstrometry": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Cross_match/Dr3Neighbourhood": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Crowded_fields/CrowdedFieldCoverageMap": {
+  "status": "error: ValueError: invalid literal for int() with base 4: 'AADE_S_WINDOW'"
+ },
+ "Crowded_fields/CrowdedFieldEpochAstrometry": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Crowded_fields/CrowdedFieldEpochPhotometry": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Crowded_fields/CrowdedFieldImage": {
+  "status": "error: ValueError: invalid literal for int() with base 4: 'AADE_S_WINDOW'"
+ },
+ "Crowded_fields/CrowdedFieldImageSummary": {
+  "status": "error: ValueError: invalid literal for int() with base 4: 'AADE_S_WINDOW'"
+ },
+ "Crowded_fields/CrowdedFieldSource": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Extra-galactic/GalaxyCandidates": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Extra-galactic/GalaxyMorphologyInputList": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Extra-galactic/GravLensCombination": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Extra-galactic/GravLensComponent": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Extra-galactic/GravLensInputList": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Extra-galactic/GravLensObservation": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Extra-galactic/GravLensOutlier": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Extra-galactic/GravLensRedshift": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Extra-galactic/GravLensXpMeanSpectrum": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Extra-galactic/QsoCandidates": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Extra-galactic/QsoMorphologyInputList": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Golden_sample/EpochAstrometryGoldenSample": {
+  "status": "ok",
+  "rows": 230
+ },
+ "Golden_sample/EpochImageGoldenSample": {
+  "status": "ok",
+  "rows": 230
+ },
+ "Golden_sample/EpochPhotometryCcdGoldenSample": {
+  "status": "ok",
+  "rows": 227
+ },
+ "Golden_sample/XpEpochCrowdingGoldenSample": {
+  "status": "ok",
+  "rows": 197
+ },
+ "Golden_sample/XpEpochSpectrumGoldenSample": {
+  "status": "ok",
+  "rows": 227
+ },
+ "Non-single_stars/NssAccelerationAstro": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssAccelerationAstroSupp": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssEpochFlags": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssMasses": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssMassesSupp": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssMultipleOrbits": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssMultipleOrbitsSupp": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssMultiplicity": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssNonLinearSpectro": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssResolvedPair": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssResolvedPairSupp": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssTwoBodyOrbit": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssTwoBodyOrbitSupp": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/NssVimFl": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Non-single_stars/OpticalPair": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/AsteroidFamilyProperElements": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/AstrometricSatelliteDetections": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/AstrometricSatellitePhysModel": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/BhTwoBodyOrbit": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/GaiaExoplanetCandidates": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/Gbms": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/GbmsMultiples": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Performance_verification/GbmsSelectionFunction": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Performance_verification/LmcSmcMembers": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/M31M33Members": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/NearestStarsDynamics": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/NssOrbitalAlternativeValidationCriteriaK1A0": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/NssOrbitalAlternativeValidationCriteriaK1A23": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/NssOrbitalAlternativeValidationCriteriaK2A0": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/OnboardSsoAfDetection": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Performance_verification/ResolvedPairOrbit": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/RvCombinedOrbitalSolutions": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/RvConstrainedMultipleSystems": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Performance_verification/RvConstrainedSingleSystems": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Photometry/EpochPhotometry": {
+  "status": "ok",
+  "rows": 227
+ },
+ "Photometry/SyntheticPhotometryGspc": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Reference_frame/FrameRotatorSource": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Reference_frame/GaiaCrf4": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Reference_frame/GaiaCrf4ExternalNames": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Science_Alerts/AlertsMixedinSourceids": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Science_Alerts/ScienceAlerts": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Science_Alerts/SsoAlerts": {
+  "status": "error: IndexError: -1 out of bounds"
+ },
+ "Source_environment/GaiaSourceEnvironment": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Source_environment/ResidualImage": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Spectroscopy/RvsEpochParametersDouble": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Spectroscopy/RvsEpochParametersSingle": {
+  "status": "ok",
+  "rows": 89
+ },
+ "Spectroscopy/RvsMeanSpectrum": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Spectroscopy/RvsTransitDescription": {
+  "status": "ok",
+  "rows": 135
+ },
+ "Spectroscopy/RvsTwoBodyOrbit": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Spectroscopy/XpContinuousMeanSpectrum": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Spectroscopy/XpSummary": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Variability/VariAgn": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariCepheid": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariClassifierFeature": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Variability/VariClassifierResult": {
+  "status": "ok",
+  "rows": 4
+ },
+ "Variability/VariCompactCompanion": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariEclipsingBinary": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariEpochFlags": {
+  "status": "ok",
+  "rows": 227
+ },
+ "Variability/VariFlaringStar": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariGvdClassifierFeature": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Variability/VariLongPeriodVariable": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Variability/VariMicrolensing": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariPlanetaryTransit": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariPmsOscillator": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariRadVelStatistics": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Variability/VariRotationModulation": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariRrlyrae": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariShortTimescale": {
+  "status": "ok",
+  "rows": 0
+ },
+ "Variability/VariSummary": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Variability/VariUnsupervised": {
+  "status": "ok",
+  "rows": 1
+ },
+ "Variability/VariYso": {
+  "status": "ok",
+  "rows": 0
+ }
+}

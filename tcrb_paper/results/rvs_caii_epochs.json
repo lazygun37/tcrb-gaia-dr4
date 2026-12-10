@@ -1,0 +1,89 @@
+{
+ "n": 89,
+ "ew_median": 7.463997628363867,
+ "ew_mad": 25.539394892760317,
+ "top5": [
+  {
+   "date": "2016-05-31",
+   "year": 2016.414,
+   "ew_excess_kms": 70.858,
+   "ew_err_kms": 1.472,
+   "z_robust": 2.482,
+   "z_formal": 43.062,
+   "peak_v_kms": 70.0,
+   "rv_from_orbit": false
+  },
+  {
+   "date": "2016-02-22",
+   "year": 2016.144,
+   "ew_excess_kms": 66.881,
+   "ew_err_kms": 1.322,
+   "z_robust": 2.326,
+   "z_formal": 44.945,
+   "peak_v_kms": 30.0,
+   "rv_from_orbit": false
+  },
+  {
+   "date": "2017-09-29",
+   "year": 2017.746,
+   "ew_excess_kms": 62.179,
+   "ew_err_kms": 1.279,
+   "z_robust": 2.142,
+   "z_formal": 42.773,
+   "peak_v_kms": -10.0,
+   "rv_from_orbit": true
+  },
+  {
+   "date": "2016-06-09",
+   "year": 2016.44,
+   "ew_excess_kms": 60.997,
+   "ew_err_kms": 1.399,
+   "z_robust": 2.096,
+   "z_formal": 38.269,
+   "peak_v_kms": 70.0,
+   "rv_from_orbit": false
+  },
+  {
+   "date": "2017-09-29",
+   "year": 2017.746,
+   "ew_excess_kms": 54.815,
+   "ew_err_kms": 1.295,
+   "z_robust": 1.854,
+   "z_formal": 36.566,
+   "peak_v_kms": 90.0,
+   "rv_from_orbit": true
+  }
+ ],
+ "2017-09 epochs": [
+  {
+   "date": "2017-09-03",
+   "ew_excess_kms": 1.975,
+   "ew_err_kms": 1.443,
+   "z_robust": -0.215,
+   "z_formal": -3.804,
+   "peak_v_kms": 90.0,
+   "rv_used": -36.287,
+   "rv_from_orbit": false
+  },
+  {
+   "date": "2017-09-29",
+   "ew_excess_kms": 54.815,
+   "ew_err_kms": 1.295,
+   "z_robust": 1.854,
+   "z_formal": 36.566,
+   "peak_v_kms": 90.0,
+   "rv_used": -49.405,
+   "rv_from_orbit": true
+  },
+  {
+   "date": "2017-09-29",
+   "ew_excess_kms": 62.179,
+   "ew_err_kms": 1.279,
+   "z_robust": 2.142,
+   "z_formal": 42.773,
+   "peak_v_kms": -10.0,
+   "rv_used": -49.428,
+   "rv_from_orbit": true
+  }
+ ]
+}

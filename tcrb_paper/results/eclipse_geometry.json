@@ -1,0 +1,98 @@
+{
+ "M_RG_0.69": {
+  "M_RG": 0.69,
+  "M_WD": 1.134,
+  "q": 0.608,
+  "a_Rsun": 191.7,
+  "R_L_Rsun": 64.6,
+  "i_min_WD_roche": 71.5,
+  "i_min_WD_sphere": 70.65,
+  "i_max_uneclipsed_rim20_roche": 69.19,
+  "disc20_hidden_frac_i64.3": 0.0,
+  "disc20_hidden_frac_i66.0": 0.0,
+  "disc20_hidden_frac_i67.8": 0.0,
+  "i_max_uneclipsed_rim40_roche": 66.17,
+  "disc40_hidden_frac_i64.3": 0.0,
+  "disc40_hidden_frac_i66.0": 0.0,
+  "disc40_hidden_frac_i67.8": 0.047,
+  "i_max_uneclipsed_rim58_roche": 62.5,
+  "disc58_hidden_frac_i64.3": 0.018,
+  "disc58_hidden_frac_i66.0": 0.049,
+  "disc58_hidden_frac_i67.8": 0.104
+ },
+ "M_RG_0.93": {
+  "M_RG": 0.93,
+  "M_WD": 1.295,
+  "q": 0.718,
+  "a_Rsun": 204.8,
+  "R_L_Rsun": 71.9,
+  "i_min_WD_roche": 70.67,
+  "i_min_WD_sphere": 71.93,
+  "i_max_uneclipsed_rim20_roche": 68.41,
+  "disc20_hidden_frac_i64.3": 0.0,
+  "disc20_hidden_frac_i66.0": 0.0,
+  "disc20_hidden_frac_i67.8": 0.0,
+  "i_max_uneclipsed_rim40_roche": 65.51,
+  "disc40_hidden_frac_i64.3": 0.0,
+  "disc40_hidden_frac_i66.0": 0.007,
+  "disc40_hidden_frac_i67.8": 0.076,
+  "i_max_uneclipsed_rim58_roche": 62.07,
+  "disc58_hidden_frac_i64.3": 0.026,
+  "disc58_hidden_frac_i66.0": 0.073,
+  "disc58_hidden_frac_i67.8": 0.147
+ },
+ "M_RG_1.12": {
+  "M_RG": 1.12,
+  "M_WD": 1.411,
+  "q": 0.794,
+  "a_Rsun": 213.8,
+  "R_L_Rsun": 76.8,
+  "i_min_WD_roche": 70.16,
+  "i_min_WD_sphere": 72.72,
+  "i_max_uneclipsed_rim20_roche": 67.94,
+  "disc20_hidden_frac_i64.3": 0.0,
+  "disc20_hidden_frac_i66.0": 0.0,
+  "disc20_hidden_frac_i67.8": 0.0,
+  "i_max_uneclipsed_rim40_roche": 65.12,
+  "disc40_hidden_frac_i64.3": 0.0,
+  "disc40_hidden_frac_i66.0": 0.02,
+  "disc40_hidden_frac_i67.8": 0.124,
+  "i_max_uneclipsed_rim58_roche": 61.82,
+  "disc58_hidden_frac_i64.3": 0.036,
+  "disc58_hidden_frac_i66.0": 0.1,
+  "disc58_hidden_frac_i67.8": 0.163
+ },
+ "xp_conjunction_check": {
+  "tag": "bb_E0.10",
+  "giant_in_front": {
+   "year": [
+    2016.07,
+    2017.31,
+    2017.94,
+    2019.18
+   ],
+   "ratio": [
+    0.78,
+    0.73,
+    0.82,
+    0.67
+   ]
+  },
+  "giant_behind": {
+   "year": [
+    2016.41,
+    2017.02,
+    2019.5
+   ],
+   "ratio": [
+    0.79,
+    0.88,
+    0.6
+   ]
+  },
+  "all_visits_ratio_16_84": [
+   0.78,
+   1.23
+  ]
+ }
+}

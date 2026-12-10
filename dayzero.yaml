@@ -1,0 +1,7 @@
+# The day-zero target list of the wider project, reduced to T CrB for this release.
+targets:
+- name: T CrB
+  tier: 1
+  dr3_source_id: 1220110705972528512
+  orbit: T CrB
+  lc_key: T_CrB
