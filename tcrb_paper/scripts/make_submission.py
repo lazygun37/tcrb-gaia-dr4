@@ -214,7 +214,7 @@ ABSTRACT ({len(abstract)} characters; arXiv limit 1920)
 {abstract}
 
 COMMENTS
-{pages.group(1) if pages else '?'} pages, {len(figs)} figures. Submitted to MNRAS. The analysis and first draft were produced with Claude (Anthropic), directed and checked by the human authors; code, data and the full session transcript are at <REPOSITORY URL / ZENODO DOI>.
+{pages.group(1) if pages else '?'} pages, {len(figs)} figures. Submitted to MNRAS. The analysis and first draft were produced with Claude (Anthropic), directed and checked by the human authors; code, data and the full session transcript are at https://github.com/lazygun37/tcrb-gaia-dr4
 
 ABSTRACT, PLAIN TEXT (for MNRAS / ScholarOne and other web forms: no TeX, Latin-1 characters only)
 {text_abs}
