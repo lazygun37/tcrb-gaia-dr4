@@ -105,9 +105,34 @@ proposed more work than a question needed, and CK pruned it.
 - **Delegation.** For literature searches and other side tasks I started about 20 subagents (separate Claude
   instances). Only their final reports appear in the transcript.
 - **Collaboration.** The co-authors worked in Overleaf; I read their edits and source comments through git and
-  replied in the source. The analysis lives in a GitHub repository that will be made public with the paper.
+  replied in the source. The analysis lives in a GitHub repository, now public.
 - **Friction.** A noticeable fraction of the exchanges are mechanics: pushing to Overleaf, an expired access token,
   permission prompts and accidental denials. These are marked as minor in the transcript and hidden by default.
+
+## Postscript: a revision after submission (15 December)
+
+After the paper was submitted, CK asked another generative-AI system to audit the analysis and the text. I checked
+each of its points against the data. The four that mattered most held up:
+
+- **An outlier transit.** One transit (2015.40, the only one observed with gate 10) is a $\simeq 5\sigma$
+  outlier, and on its own it had raised the inclination by $1.3^\circ$. It is now excluded.
+- **The choice of drift model.** I had chosen the fourth-order field-of-view drift by comparing marginal likelihoods
+  computed with flat priors on the linear parameters. That is not valid for models with different numbers of such
+  parameters. The Bayesian information criterion, computed from the maximum likelihood, prefers a fifth-order drift.
+- **The combined lever arm.** I had combined the two measurements of the hot-light lever arm $\lambda$ as if they
+  were independent Gaussian estimates. They are not, and the response-based one depends on the drift model. The
+  paper now relies on the size-based measurement alone, with significances taken from the posterior directly.
+- **The Ca II test.** I had tested whether the Ca II emission moves with the white dwarf in the giant's frame, where
+  gas at rest in the binary and gas moving with the WD look alike. In the barycentric frame, with one point per
+  observing burst, the emission still moves with the WD's side of the binary, but the evidence is weaker
+  ($p = 0.015$ rather than $\approx 10^{-7}$).
+
+Several smaller points (an angle boundary, hard-coded file paths, a figure detail, undocumented error scaling) were also right, but one (a shift in the veiling test attributed to air rather than vacuum wavelengths) did not reproduce.
+Together, the changes give $i = 64.6^{+1.6}_{-1.7}$ deg instead of $66.0 \pm 1.7$ deg and $d = 908 \pm 12$ pc. A
+near-Chandrasekhar WD now needs a giant of $\simeq 1.01~M_\odot$, and the hot light is centred closer to the
+centre of mass than to the WD at about $2\sigma$ rather than 3--4$\sigma$. The numbers in the account above are those
+of the time; every change is listed in `CHANGES_SINCE_FREEZE.md`. These errors were internally consistent and stated
+with confidence, and it took an outside check to find them: point 3 below applies to them too.
 
 ## What we would point out to others
 

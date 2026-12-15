@@ -18,7 +18,7 @@ import figstyle as S  # noqa: E402
 import joint_fit as J  # noqa: E402
 from derived import PLX_BIAS_Z  # noqa: E402
 
-TAG = "xpfix_badrift4_fdxp"
+TAG = "xpfix_badrift5_fdxp_q"
 XP_TAG = "bb_E0.10"
 OUT = HERE
 P_ORB = 227.5494

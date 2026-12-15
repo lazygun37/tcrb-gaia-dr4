@@ -75,19 +75,23 @@ def main():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    # Revision (15 Dec 2026): plot the barycentric test, with epochs (small) and per-burst means (large)
     fig, ax = plt.subplots(figsize=(3.8, 3.0))
-    ax.scatter(s["v_wd_rel_q0.72"], s.centroid_kms, s=10 + 0.4 * s.ew_excess_kms, c=100 * s.fhot, cmap="viridis", lw=0)
-    e = s.date == "2017-09-29"
-    ax.scatter(s["v_wd_rel_q0.72"][e], s.centroid_kms[e], s=60, facecolor="none", edgecolor="#D55E00", lw=1.2,
-               label="2017-09-29")
-    xx = np.linspace(-45, 45, 10)
-    ax.plot(xx, xx, color="0.5", lw=0.8, ls="--", label="emission moves with the WD")
-    ax.axhline(0, color="0.7", lw=0.5)
-    ax.set_xlabel("WD velocity relative to the giant [km s$^{-1}$]")
-    ax.set_ylabel("Ca II emission centroid [km s$^{-1}$]")
-    r = out["q=0.72"]
-    ax.set_title(f"Ca II emission vs WD motion (Spearman {r['spearman']:.2f}, n = {r['n']})", fontsize=8)
-    ax.legend(fontsize=6.5, frameon=False, loc="upper left")
+    ax.scatter(vwd, cb, s=8, c=100 * s.fhot, cmap="viridis", lw=0, alpha=0.6, label="epochs")
+    ax.scatter(bd.vwd, bd.cb, s=34, color="k", marker="s", label="burst means")
+    e = (s.date == "2017-09-29").values
+    ax.scatter(vwd[e], cb[e], s=60, facecolor="none", edgecolor="#D55E00", lw=1.2, label="2017-09-29")
+    xx = np.linspace(-20, 20, 10)
+    x0, y0 = bd.vwd.mean(), bd.cb.mean()                               # expected slopes, through the burst mean
+    for b_, ls, lab in ((1.0, "--", "slope 1: moves with the WD"), (0.0, ":", "slope 0: at rest"),
+                        (-1 / q, "-.", "slope $-1/q$: moves with the giant")):
+        ax.plot(xx, y0 + b_ * (xx - x0), color="0.5", lw=0.8, ls=ls, label=lab)
+    ax.plot(xx, y0 + bb * (xx - x0), color="k", lw=1.0, label=f"fit to bursts: slope {bb:.1f}")
+    ax.set_xlabel(r"WD velocity $v_{\rm WD}-\gamma$ ($q = 0.72$) [km s$^{-1}$]")
+    ax.set_ylabel(r"Ca II centroid $-\gamma$ [km s$^{-1}$]")
+    r = out["barycentric_q0.72"]["bursts"]
+    ax.set_title(f"Ca II emission vs WD motion (bursts: Spearman {r['spearman']:.2f}, n = {r['n']})", fontsize=8)
+    ax.legend(fontsize=5.5, frameon=False, loc="lower right")
     fig.savefig(HERE / "figures/diag_rvs_caii_centroid.png", dpi=170, bbox_inches="tight")
     print("wrote figures/diag_rvs_caii_centroid.png")
 
