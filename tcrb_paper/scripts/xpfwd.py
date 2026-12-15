@@ -25,7 +25,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parents[1]
 RESP = HERE / "data/xpcal/xp_response_dr4.npz"
 LAM = np.arange(300.0, 1201.0, 1.0)              # model wavelength grid [nm]
-GX = "/home/christian/miniforge3/lib/python3.12/site-packages/gaiaxpy/config/calibrator_config/dr4/basic/"
+GX = str(Path(__import__("gaiaxpy").__file__).parent / "config/calibrator_config/dr4/basic") + "/"  # GaiaXPy's DR4 calibration files
 H, C, KB = 6.62607015e-34, 2.99792458e8, 1.380649e-23
 
 

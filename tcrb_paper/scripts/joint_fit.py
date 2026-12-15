@@ -35,8 +35,17 @@ AU_KM = 1.495978707e8
 GAIA_JD0 = 2455197.5       # Gaia time origin (J2010.0, TCB days)
 
 
-def load(lit_rv: str | None):
+# Data-quality exclusions, applied by load() unless keep_all=True (audit and leave-one-out test, 15 Dec 2026).
+EXCLUDE_TRANSITS = {
+    31823143558222120: "2015.40, the only gate-10 transit: removing it raises lnL by 12.3 (next largest of 202: 2.0) "
+                       "and moves i by -1.3 deg (next largest: 0.5); a ~5 sigma outlier",
+}
+
+
+def load(lit_rv: str | None, keep_all: bool = False):
     tr = pd.read_csv(ROOT / "output/gaiadr4/dayzero/epoch/T_CrB_transits.csv")
+    if not keep_all:
+        tr = exclude(tr, EXCLUDE_TRANSITS)
     rv = pd.read_parquet(HERE / "data/RvsEpochParametersSingle.parquet")
     rv = rv[rv.rv_validity_flag].copy()
     rvd = pd.DataFrame({"jd": GAIA_JD0 + rv.obs_time_rv.values, "v": rv.radial_velocity.values.astype(float),
@@ -201,9 +210,10 @@ class Model:
         d = self.unpack(p)
         if self.fov_floors and not -12 < d["lns_ast1"] < 1:
             return -np.inf
-        if self.free_lambda and not -2.0 < d["lam"] < 3.3:     # 3.3: the orbit would flip sign at f_hot = 0.3
+        # lam > 3.3 would flip the orbit's sign at f_hot = 0.3; the lower bound (-4) lies far outside the posterior
+        if self.free_lambda and not -4.0 < d["lam"] < 3.3:
             return -np.inf
-        if not (0 < d["alpha"] < 5 and -1 < d["cosi"] < 1 and 0 <= d["Omega"] < 360 and 0 <= d["omega"] < 360
+        if not (0 < d["alpha"] < 5 and -1 < d["cosi"] < 1
                 and 0 < d["K"] < 60 and -12 < d["lns_ast"] < 1 and all(-8 < d[k] < 2.5 for k in d if k.startswith("lns_rv"))):
             return -np.inf
         if not self.fix_P and not (self.P_range[0] < d["P"] < self.P_range[1]):
@@ -225,8 +235,17 @@ class Model:
         return np.array([d[k] for k in self.names])
 
 
+def exclude(tr, ids):
+    """Drop transits by transit_id (data-quality exclusions; see --exclude-transits)."""
+    if not ids:
+        return tr
+    ids = {int(x) for x in ids}
+    return tr[~tr.transit_id.isin(ids)].reset_index(drop=True)
+
+
 def model_from_json(js: dict, tr, rvd) -> "Model":
     """Rebuild the Model of a saved fit (results/joint_<tag>.json) with all of its options."""
+    tr = exclude(tr, js.get("exclude_transits"))
     return Model(tr, rvd, 1, fix_P=js["fix_P"], chrom=js.get("chrom", -1), chrom_year=js.get("chrom_year", False),
                  fd_xp=js.get("fd_xp"), mu=js.get("mu", 0.34), chrom_phase=js.get("chrom_phase", 0),
                  fov_offset=js.get("fov_offset", False), fov_floors=js.get("fov_floors", False),
@@ -268,8 +287,8 @@ def derived(m: Model, chain):
     a_g = a1sini / sini                                           # giant's orbit [AU]
     a_ph = alpha / plx                                            # photocentre orbit [AU]
     fm = (K * 1.0) ** 3 * (P * 86400) / (2 * np.pi * 6.6743e-20 * 1.98847e30)   # M_sun
-    out.update(alpha_mas=alpha, i_deg=i, Omega_deg=np.array([d["Omega"] for d in D]),
-               omega_deg=np.array([d["omega"] for d in D]), P_d=P, K_kms=K, plx_mas=plx,
+    out.update(alpha_mas=alpha, i_deg=i, Omega_deg=wrap_deg(np.array([d["Omega"] for d in D])),
+               omega_deg=wrap_deg(np.array([d["omega"] for d in D])), P_d=P, K_kms=K, plx_mas=plx,
                a1sini_AU=a1sini, a_giant_AU=a_g, a_phot_AU=a_ph, ratio_phot_giant=a_ph / a_g,
                dA_AU=a_g - a_ph, f_m=fm, f_over_sin3i=fm / sini ** 3,
                s_ast_mas=np.exp([d["lns_ast"] for d in D]), s_rv_kms=np.exp([d["lns_rv"] for d in D]),
@@ -284,6 +303,12 @@ def derived(m: Model, chain):
     n = np.round((2455427.51 - t0) / P)
     out["T_maxvel_HJD"] = t0 + n * P
     return out
+
+
+def wrap_deg(x):
+    """Angles in degrees, unwrapped about their circular mean (so a posterior near 0/360 is not split)."""
+    c = np.degrees(np.angle(np.mean(np.exp(1j * np.radians(x))))) % 360
+    return (x - c + 180) % 360 + c - 180
 
 
 def pc(x):
@@ -312,8 +337,15 @@ def main():
                     "the FoV difference (basic-angle type)")
     ap.add_argument("--free-lambda", action="store_true",
                     help="fit the response of the photocentre orbit to f_hot (lever arm / a_giant) instead of fixing it")
+    ap.add_argument("--exclude-transits", default="", help="comma-separated transit_ids to exclude in addition to "
+                    "EXCLUDE_TRANSITS")
+    ap.add_argument("--keep-all-transits", action="store_true", help="do not apply EXCLUDE_TRANSITS (reproduces the "
+                    "fits made before 15 Dec 2026)")
     a = ap.parse_args()
-    tr, rvd, sets = load(a.lit_rv)
+    excl = [int(x) for x in a.exclude_transits.split(",") if x.strip()]
+    tr, rvd, sets = load(a.lit_rv, keep_all=a.keep_all_transits)
+    tr = exclude(tr, excl)
+    excl = sorted(set(excl) | (set() if a.keep_all_transits else set(EXCLUDE_TRANSITS)))
     m = Model(tr, rvd, len(sets), a.fix_P, a.chrom, a.chrom_year, a.fd_xp, a.mu, a.chrom_phase,
               a.fov_offset, a.fov_floors, free_lambda=a.free_lambda, chrom_xp=a.chrom_xp,
               xp_zero=a.xp_zero, al_drift=a.al_drift, ba_drift=a.ba_drift)
@@ -335,7 +367,7 @@ def main():
     dv = derived(m, chain)
     cl = m.lin5(d)
     chrom_coef = [[float(x), float(np.sqrt(cl[1][j, j]))] for j, x in enumerate(cl[0]) if j >= 5]
-    summary = {"tag": a.tag, "free_lambda": a.free_lambda, "fov_offset": a.fov_offset, "fov_floors": a.fov_floors, "chrom_phase": a.chrom_phase, "fd_xp": a.fd_xp, "mu": a.mu, "fd_mean": m.fd_mean, "chrom": a.chrom, "chrom_year": a.chrom_year, "chrom_xp": a.chrom_xp, "xp_zero": a.xp_zero, "al_drift": a.al_drift, "ba_drift": a.ba_drift, "logp_best": float(-bf.fun), "chrom_coef_bestfit": chrom_coef, "rv_sets": sets, "n_rv": int(len(rvd)), "n_ast": int(len(tr)),
+    summary = {"tag": a.tag, "free_lambda": a.free_lambda, "fov_offset": a.fov_offset, "fov_floors": a.fov_floors, "chrom_phase": a.chrom_phase, "fd_xp": a.fd_xp, "mu": a.mu, "fd_mean": m.fd_mean, "chrom": a.chrom, "chrom_year": a.chrom_year, "chrom_xp": a.chrom_xp, "xp_zero": a.xp_zero, "al_drift": a.al_drift, "ba_drift": a.ba_drift, "exclude_transits": excl, "logp_best": float(-bf.fun), "chrom_coef_bestfit": chrom_coef, "rv_sets": sets, "n_rv": int(len(rvd)), "n_ast": int(len(tr)),
                "fix_P": a.fix_P, "autocorr": dict(zip(m.names, map(float, tau))), "nsteps": a.nsteps,
                "acceptance": float(np.mean(sampler.acceptance_fraction)),
                "best_fit": {k: float(v) for k, v in d.items()},

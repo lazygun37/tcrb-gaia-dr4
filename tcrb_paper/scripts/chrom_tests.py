@@ -104,9 +104,13 @@ def fit(tr, w, chrom: int, floor: float | None = None, nmc: int = 0, seed: int =
     return out
 
 
-def load_tcrb():
+def load_tcrb(keep_all: bool = False):
     ea = pd.read_parquet(HERE / "data/EpochAstrometryGoldenSample.parquet")
-    return transits(ea, 239.8757, 25.9202)
+    tr = transits(ea, 239.8757, 25.9202)
+    if not keep_all:                                   # same data-quality exclusions as joint_fit.load()
+        from joint_fit import EXCLUDE_TRANSITS
+        tr = tr[~tr.transit_id.isin(set(EXCLUDE_TRANSITS))].reset_index(drop=True)
+    return tr
 
 
 def load_controls():

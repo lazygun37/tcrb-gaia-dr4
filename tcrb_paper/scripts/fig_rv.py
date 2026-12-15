@@ -34,7 +34,7 @@ SETS = [  # code, label, colour, marker, size, zorder
 
 
 def main():
-    js = json.loads((S.HERE / "results/joint_xpfix_badrift4_fdxp.json").read_text())
+    js = json.loads((S.HERE / "results/joint_xpfix_badrift5_fdxp_q.json").read_text())
     K, gam = js["best_fit"]["K"], js["best_fit"]["gamma0"]
     s_rv = np.exp(js["best_fit"]["lns_rv"])
     model = lambda t: gam + K * np.cos(2 * np.pi * (t - T_MAXV) / P)          # noqa: E731

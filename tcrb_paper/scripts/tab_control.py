@@ -30,7 +30,7 @@ def ephem(t, P0, T0, eP, eT):
 
 def main():
     r = json.loads((HERE / "results/control_egand.json").read_text())
-    a, f = r["ba4_Pfix"], r["ba4_Pfree"]       # post-freeze baseline model (FoV offsets + BA4 drift)
+    a, f = r["ba5_Pfix"], r["ba5_Pfree"]       # adopted model (FoV offsets + BA5 drift; BA4 before 15 Dec 2026)
     n = pd.read_parquet(HERE / "data/control_egand/nss.parquet").iloc[0]
     t = a["T_conj_front_BJD"][0]
     tf, etf = ephem(t, P_F00, T_F00, eP_F00, eT_F00)

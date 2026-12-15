@@ -1,7 +1,7 @@
 """Is T CrB's lever arm lambda ~ 1 an artefact? Robustness tests,
-applied to T CrB's adopted model (xpfix_badrift4_fdxp: XP chromatic shift, BA4 field-of-view drift, one noise floor
+applied to T CrB's adopted model (xpfix_badrift5_fdxp_q: XP chromatic shift, BA5 field-of-view drift, one noise floor
 per FoV at the posterior medians, P = 227.5494 d, photocentre ~ 1 - lam f_hot with f_hot from xp_hotfrac_bb_E0.10).
-For fixed lambda the astrometric model is linear (5 parameters + BA4 + 4 Thiele-Innes constants); lambda is
+For fixed lambda the astrometric model is linear (5 parameters + BA5 + 4 Thiele-Innes constants); lambda is
 profiled on a grid. Results are added to RESULTS.md ("Is lambda ~ 1 an artefact?", 9 Dec 2026).
 
   real      lambda profile of the real data (MCMC: 0.21 +0.48/-0.60)
@@ -29,7 +29,7 @@ from dr4triples.dayzero.epochfit import campbell_to_thiele_innes  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parent
-BASE = "xpfix_badrift4_fdxp"
+BASE = "xpfix_badrift5_fdxp_q"
 LGRID = np.round(np.arange(-1.5, 3.21, 0.02), 3)
 
 
@@ -44,7 +44,7 @@ def setup():
     t = tr.jd.values
     sp, cp = np.sin(tr.psi.values), np.cos(tr.psi.values)
     tau = (t - CT.T_ASTROM) / 365.25
-    X5 = np.column_stack([sp, cp, tau * sp, tau * cp, tr.pf.values] + DT.drift_cols(tr, "ba4"))
+    X5 = np.column_stack([sp, cp, tau * sp, tau * cp, tr.pf.values] + DT.drift_cols(tr, DT.DRIFT))
     M = 2 * np.pi * (t - CT.T_REF) / CT.P
     Xo = np.column_stack([np.cos(M) * sp, np.cos(M) * cp, np.sin(M) * sp, np.sin(M) * cp])
     po = js["posterior"]

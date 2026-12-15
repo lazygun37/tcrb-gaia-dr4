@@ -28,7 +28,7 @@ NBIN = 25
 
 
 def main():
-    js = json.loads((S.HERE / "results/joint_xpfix_badrift4_fdxp.json").read_text())
+    js = json.loads((S.HERE / "results/joint_xpfix_badrift5_fdxp_q.json").read_text())
     K, gam = js["best_fit"]["K"], js["best_fit"]["gamma0"]
     s = pd.read_parquet(S.HERE / "data/RvsEpochSpectrumGoldenSample.parquet")
     r = pd.read_parquet(S.HERE / "data/RvsEpochParametersSingle.parquet")

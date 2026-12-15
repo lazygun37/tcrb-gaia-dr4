@@ -141,6 +141,13 @@
   0.9845591864111477,
   0.20076285396448287
  ],
+ "corr_lambda_size_response": 0.15569008604707668,
+ "lambda_size_minus_response": [
+  0.9166090701898695,
+  0.5965913350182088,
+  0.5030800796157208
+ ],
+ "P(lambda_size<lambda_response)": 0.025367417135709818,
  "Mtot_from_xp": [
   0.5955913478613724,
   0.47238947479450877,
@@ -163,18 +170,30 @@
   0.02509407917803097
  ],
  "P(M_WD>1.30)_M_RG_0.69": 0.0,
+ "P(lambda_size>=lambda_WD)_M_RG_0.69": 0.0215,
+ "sigma_exact_lambda_size_below_WD_M_RG_0.69": 2.0237099909349667,
+ "P(lambda_response>=lambda_WD)_M_RG_0.69": 0.0,
+ "sigma_exact_lambda_response_below_WD_M_RG_0.69": 3.480756404346212,
  "M_WD_for_M_RG_0.93": [
   1.2950855539441122,
   0.031099389522308396,
   0.02741896266802879
  ],
  "P(M_WD>1.30)_M_RG_0.93": 0.4365,
+ "P(lambda_size>=lambda_WD)_M_RG_0.93": 0.00975,
+ "sigma_exact_lambda_size_below_WD_M_RG_0.93": 2.3358319832387617,
+ "P(lambda_response>=lambda_WD)_M_RG_0.93": 0.0,
+ "sigma_exact_lambda_response_below_WD_M_RG_0.93": 3.480756404346212,
  "M_WD_for_M_RG_1.12": [
   1.4113537260890956,
   0.032996538342437765,
   0.02911527620555443
  ],
  "P(M_WD>1.30)_M_RG_1.12": 1.0,
+ "P(lambda_size>=lambda_WD)_M_RG_1.12": 0.004,
+ "sigma_exact_lambda_size_below_WD_M_RG_1.12": 2.6520698079021954,
+ "P(lambda_response>=lambda_WD)_M_RG_1.12": 0.0,
+ "sigma_exact_lambda_response_below_WD_M_RG_1.12": 3.480756404346212,
  "M_RG_needed_for_M_WD_1.37": [
   1.0509168675140914,
   0.048162723137837204,

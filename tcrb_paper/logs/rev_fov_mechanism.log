@@ -1,0 +1,10 @@
+BA4 floor 0.059 mas; corr(dnu, dG) -0.59; corr(dnu, tau) -0.05; corr(dG, tau) +0.03; nu_true - nu_used 5-95% [-0.04177286579898687, 0.004201949023261653]; G 5-95% [8.593567848205566, 8.897747039794922]
+offsets only                                               k= 2  chi2   515.3  own floor 0.110  i  64.2  +59+-7, -42+-8
+BA4 (offsets + 4th-order FoV-difference drift)             k= 7  chi2   185.0  own floor 0.059  i  64.9  +50+-10, +44+-9, -8+-2, -3+-1
+offsets + per-FoV colour coefficient x (nu_true - nu_used) k= 4  chi2   511.1  own floor 0.110  i  63.5  +39+-12, -46+-13, -1087+-532, -180+-545
+  ... + coefficients linear in time                        k= 6  chi2   246.6  own floor 0.071  i  65.0  -2574+-549, +816+-582, -2299+-185, +1512+-182
+offsets + per-FoV magnitude coefficient x (G - <G>)        k= 4  chi2   514.5  own floor 0.110  i  64.2  +58+-7, -41+-8, -43+-61, +32+-76
+  ... + coefficients linear in time                        k= 6  chi2   474.7  own floor 0.106  i  65.2  +35+-64, +85+-78, +266+-51, -88+-62
+offsets + colour and magnitude terms                       k= 6  chi2   502.0  own floor 0.110  i  62.7  -2613+-742, -197+-654, -253+-86, +4+-92
+BA4 + per-FoV colour coefficients                          k= 9  chi2   183.2  own floor 0.059  i  64.3  -8+-2, -3+-1, -768+-748, -285+-728
+BA4 + per-FoV magnitude coefficients                       k= 9  chi2   184.6  own floor 0.059  i  64.9  -8+-2, -3+-1, -40+-71, +21+-89

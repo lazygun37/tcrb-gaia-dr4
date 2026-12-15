@@ -25,7 +25,7 @@ def fit(vrg, c, K):
 
 
 def main():
-    js = json.loads((HERE / "results/joint_xpfix_badrift4_fdxp.json").read_text())
+    js = json.loads((HERE / "results/joint_xpfix_badrift5_fdxp_q.json").read_text())
     K = js["best_fit"]["K"]
     d = pd.read_csv(HERE / "results/rvs_caii_epochs.csv")
     s = d[(d.ew_excess_kms > 10) & np.isfinite(d.centroid_kms)].sort_values("jd").reset_index(drop=True)

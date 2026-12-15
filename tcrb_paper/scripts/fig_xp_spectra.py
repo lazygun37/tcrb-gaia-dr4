@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import figstyle as S  # noqa: E402
 import xp_hotfrac as X  # noqa: E402
 
-GX = "/home/christian/miniforge3/lib/python3.12/site-packages/gaiaxpy/config/calibrator_config/dr4/basic/"
+GX = str(Path(__import__("gaiaxpy").__file__).parent / "config/calibrator_config/dr4/basic") + "/"  # GaiaXPy's DR4 calibration files
 MODEL = {"bp": "bp_dr4_v461z-q15", "rp": "rp_dr4_v198u-q18"}
 BAND_LIM = {"bp": (380, 650), "rp": (645, 1000)}       # plotted ranges (edges have low response)
 LINES = {r"H$\beta$": 486.1, r"H$\alpha$": 656.3, "Ca II": 854.2, r"TiO": 710.0}

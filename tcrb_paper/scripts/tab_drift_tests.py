@@ -7,6 +7,9 @@ import json
 from pathlib import Path
 
 import numpy as np
+import sys as _sys
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
+import drift_tests as DT  # noqa: E402
 import pandas as pd
 
 HERE = Path(__file__).resolve().parents[1]
@@ -35,7 +38,7 @@ def controls(js):
              r"  \caption{Single-star control fits. Five stars of similar brightness within $0.4^\circ$ of T CrB, which",
              r"  share its scanning law, fitted with the fast linear version of our model (fixed period; orbit, five",
              r"  astrometric parameters and a noise floor), without and with the field-of-view terms (an along-scan offset for",
-             r"  each field of view and a 4th-order drift of their difference, $\Delta(\tau)$). $\alpha$ is the (spurious)",
+             r"  each field of view and a 5th-order drift of their difference, $\Delta(\tau)$). $\alpha$ is the (spurious)",
              r"  photocentre semi-major axis and $s$ the fitted noise floor; $\Delta\chi^2$ is the improvement from the six terms at",
              r"  fixed noise floor, and rms is the rms of the fitted field-of-view",
              r"  terms about their means over the transits. $\Delta\nu_{\rm eff}$ is the chromatic error measured within the transits, from",
@@ -58,11 +61,11 @@ def injection():
     for mode, lab in (("TCrB", "T CrB"), ("random", "random")):
         for j, k in enumerate((0.0, 1.0, 2.0)):
             cells = []
-            for dr in ("-1", "ba4"):
+            for dr in ("-1", DT.DRIFT):
                 for it in (60.0, 65.0, 70.0):
                     g = d[(d["mode"] == mode) & (d.k == k) & (d.i_true == it) & (d.drift == dr)].di
                     cells.append(f"${np.median(g):+.1f}$ ({hw(g):.1f})")
-            da = [np.median(d[(d["mode"] == mode) & (d.k == k) & (d.drift == dr)].dalpha) for dr in ("-1", "ba4")]
+            da = [np.median(d[(d["mode"] == mode) & (d.k == k) & (d.drift == dr)].dalpha) for dr in ("-1", DT.DRIFT)]
             rows.append(f"  {lab if j == 0 else ''} & {int(k)} & " + " & ".join(cells) + f" & ${da[0]:+.3f}$ & ${da[1]:+.3f}$ \\\\")
         rows.append(r"  \hline")
     js = json.loads((HERE / "results/drift_tests.json").read_text())["inject"]

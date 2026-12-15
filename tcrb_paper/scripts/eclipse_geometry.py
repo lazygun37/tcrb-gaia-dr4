@@ -22,7 +22,7 @@ from scipy.optimize import brentq
 HERE = Path(__file__).resolve().parents[1]
 P_YR = 227.5494 / 365.25
 RSUN_AU = 1 / 215.032
-_DS = json.loads((HERE / "results/derived_summary_xpfix_badrift4_fdxp.json").read_text())   # baseline (derived.py)
+_DS = json.loads((HERE / "results/derived_summary_xpfix_badrift5_fdxp_q.json").read_text())   # baseline (derived.py)
 F_SIN3I = _DS["f_over_sin3i"][0]           # f(m)/sin^3 i at the Gaia inclination
 I_GAIA, I_ERR = _DS["i_deg"][0], 0.5 * (_DS["i_deg"][1] + _DS["i_deg"][2])
 R_HINKLE = 63.5            # Rsun

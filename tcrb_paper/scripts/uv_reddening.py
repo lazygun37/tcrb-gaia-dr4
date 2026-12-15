@@ -58,6 +58,12 @@ def ccm(lam_a, rv=3.1):
     return rv * (a + b / rv)
 
 
+# Error of a bin's continuum level: robust standard error of the median times ERR_SCALE (default 2.5, an empirical
+# allowance for correlated pixels and residual line contamination), plus 3 per cent of the flux in quadrature.
+# --err-scale tests the sensitivity of the adopted E(B-V) to this choice (revision, 15 Dec 2026).
+ERR_SCALE = 2.5
+
+
 def load(name):
     d = fits.open(D / VISITS[name])[1].data
     w, f, e = (np.asarray(d[c][0], float) for c in ("WAVELENGTH", "FLUX", "ERROR"))
@@ -85,7 +91,7 @@ def continuum(w, f, binw, env, lo, hi):
                 k = np.abs(v - med) < 2.5 * 1.4826 * np.median(np.abs(v[k] - med))
             v = v[k]
         c = np.median(v)
-        sc = 1.4826 * np.median(np.abs(v - np.median(v))) / np.sqrt(len(v)) * 2.5
+        sc = 1.4826 * np.median(np.abs(v - np.median(v))) / np.sqrt(len(v)) * ERR_SCALE
         xs.append(np.mean(w[s]))
         ys.append(c)
         es.append(np.hypot(sc, 0.03 * c))
@@ -109,6 +115,13 @@ def fit(x, y, e, model):
 
 
 def main():
+    global ERR_SCALE
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--err-scale", type=float, default=2.5)
+    ap.add_argument("--tag", default="", help="output suffix (default outputs are written only without it)")
+    a = ap.parse_args()
+    ERR_SCALE = a.err_scale
     rows = []
     grid = itertools.product(VISITS, ("powerlaw", "curved"), ((1250, 3100), (1600, 3100), (1700, 2900)),
                              (20, 30), ("median", "clip"))
@@ -130,10 +143,15 @@ def main():
     summ = {"E_median_all": float(t.E.median()), "E_range_all": [float(t.E.min()), float(t.E.max())],
             "E_median_good_fits": float(good.E.median()) if len(good) else None,
             "E_16_84_good": np.percentile(good.E, [16, 84]).tolist() if len(good) else None,
-            "typical_stat_err": float(t.sE.median()), "n_variants": int(len(t)), "n_good": int(len(good))}
+            "typical_stat_err": float(t.sE.median()), "n_variants": int(len(t)), "n_good": int(len(good)),
+            "err_scale": ERR_SCALE,
+            "n_good_per_visit": {str(k): int(v) for k, v in good.visit.value_counts().items()},
+            "E_median_per_visit_good": {str(k): float(v) for k, v in good.groupby("visit").E.median().items()},
+            "E_visits_equal_weight": float(good.groupby("visit").E.median().mean()) if len(good) else None}
     print(json.dumps(summ, indent=1))
-    t.to_csv(HERE / "results/uv_reddening_variants.csv", index=False)
-    (HERE / "results/uv_reddening.json").write_text(json.dumps(summ, indent=1))
+    sfx = f"_{a.tag}" if a.tag else ""
+    t.to_csv(HERE / f"results/uv_reddening_variants{sfx}.csv", index=False)
+    (HERE / f"results/uv_reddening{sfx}.json").write_text(json.dumps(summ, indent=1))
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ single-star catalogue parallax (1.1182 +- 0.0193 mas before correction) is shown
 Both parallaxes are corrected for the DR4 tentative parallax bias Z (Lindegren et al. 2026), which is the
 same for both since it depends only on magnitude, colour and position.
 
-    python tcrb_paper/scripts/fig_corner.py [--tag xpfix_badrift4_fdxp]
+    python tcrb_paper/scripts/fig_corner.py [--tag xpfix_badrift5_fdxp_q]
 """
 import argparse
 import sys
@@ -29,7 +29,7 @@ COLS = [("alpha_mas", r"$\alpha$ [mas]"), ("lam", r"$\lambda$"), ("i_deg", r"$i$
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="xpfix_badrift4_fdxp")
+    ap.add_argument("--tag", default="xpfix_badrift5_fdxp_q")
     a = ap.parse_args()
     d = pd.read_parquet(S.HERE / f"results/derived_{a.tag}.parquet")
     d["plx_mas"] = d.plx_mas - PLX_BIAS_Z

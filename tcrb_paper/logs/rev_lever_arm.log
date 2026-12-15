@@ -1,0 +1,41 @@
+mean f_hot over astrometric transits 0.210
+
+xpfix_badrift5_fdxp_q: i=[62.92 64.59 66.16] alpha=[0.45 0.46 0.48]
+  lambda variation [0.07 0.55 0.93]  P(>1.5)=0.002 P(<0)=0.130
+  lambda mean-shortfall [0.98 1.18 1.39]  combined 1.06 +- 0.19
+   WD lambda (M_RG=0.69) 1.60: variation 2.7sig, combined 2.9sig
+   WD lambda (M_RG=0.93) 1.70: variation 3.0sig, combined 3.5sig
+   WD lambda (M_RG=1.12) 1.78: variation 3.2sig, combined 3.9sig
+   CoM: combined -0.3sig; giant: combined -5.7sig
+
+xpfix_badrift3_fdxp: i=[64.68 66.52 68.29] alpha=[0.45 0.47 0.49]
+  lambda variation [0.03 0.57 1.  ]  P(>1.5)=0.007 P(<0)=0.150
+  lambda mean-shortfall [0.91 1.11 1.35]  combined 1.02 +- 0.20
+   WD lambda (M_RG=0.69) 1.60: variation 2.4sig, combined 2.9sig
+   WD lambda (M_RG=0.93) 1.70: variation 2.6sig, combined 3.4sig
+   WD lambda (M_RG=1.12) 1.78: variation 2.8sig, combined 3.8sig
+   CoM: combined -0.1sig; giant: combined -5.1sig
+
+xpfix_badrift5_fdxp: i=[63.99 65.71 67.34] alpha=[0.45 0.47 0.48]
+  lambda variation [-0.04  0.5   0.93]  P(>1.5)=0.003 P(<0)=0.176
+  lambda mean-shortfall [0.91 1.1  1.32]  combined 1.01 +- 0.19
+   WD lambda (M_RG=0.69) 1.60: variation 2.6sig, combined 3.1sig
+   WD lambda (M_RG=0.93) 1.70: variation 2.8sig, combined 3.6sig
+   WD lambda (M_RG=1.12) 1.78: variation 3.0sig, combined 4.0sig
+   CoM: combined -0.1sig; giant: combined -5.3sig
+
+xpfix_aldrift2_fdxp: i=[63.46 65.7  67.84] alpha=[0.44 0.46 0.48]
+  lambda variation [0.5  1.01 1.41]  P(>1.5)=0.105 P(<0)=0.037
+  lambda mean-shortfall [0.95 1.18 1.43]  combined 1.14 +- 0.21
+   WD lambda (M_RG=0.69) 1.60: variation 1.5sig, combined 2.1sig
+   WD lambda (M_RG=0.93) 1.70: variation 1.7sig, combined 2.6sig
+   WD lambda (M_RG=1.12) 1.78: variation 1.9sig, combined 3.0sig
+   CoM: combined -0.7sig; giant: combined -5.4sig
+
+xpfix_aldrift4_fdxp: i=[64.69 66.57 68.34] alpha=[0.45 0.47 0.49]
+  lambda variation [-0.41  0.22  0.72]  P(>1.5)=0.001 P(<0)=0.355
+  lambda mean-shortfall [0.85 1.06 1.28]  combined 0.95 +- 0.20
+   WD lambda (M_RG=0.69) 1.60: variation 2.8sig, combined 3.2sig
+   WD lambda (M_RG=0.93) 1.70: variation 3.0sig, combined 3.8sig
+   WD lambda (M_RG=1.12) 1.78: variation 3.1sig, combined 4.1sig
+   CoM: combined 0.2sig; giant: combined -4.7sig

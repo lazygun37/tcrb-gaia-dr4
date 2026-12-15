@@ -34,7 +34,7 @@ JD0 = 2455197.5
 
 def _w860():
     """RP pixels of GRID with 850 < lambda < 870 nm (DR4 dispersion relation)."""
-    D = np.load("/home/christian/miniforge3/lib/python3.12/site-packages/gaiaxpy/config/calibrator_config/dr4/basic/"
+    D = np.load(str(Path(__import__("gaiaxpy").__file__).parent / "config/calibrator_config/dr4/basic") + "/"
                 "rp_dr4_v198u-q18_dispersion.npz")["data"]
     o = np.argsort(D[1])
     lam = np.interp(GRID["rp"], D[1][o], D[0][o])

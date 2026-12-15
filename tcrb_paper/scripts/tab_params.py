@@ -5,7 +5,7 @@ proper motions, parallax, chromatic coefficients and FoV offset) were marginalis
 they are drawn from their conditional Gaussian posterior for each of a random subset of chain samples, so that
 their marginals include the non-linear uncertainties.
 
-    PYTHONPATH=. python tcrb_paper/scripts/tab_params.py [--tag xpfix_badrift4_fdxp]
+    PYTHONPATH=. python tcrb_paper/scripts/tab_params.py [--tag xpfix_badrift5_fdxp_q]
 """
 import argparse
 import json
@@ -36,7 +36,7 @@ def fmt(x, dec, scale=1.0):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="xpfix_badrift4_fdxp")
+    ap.add_argument("--tag", default="xpfix_badrift5_fdxp_q")
     ap.add_argument("--nsub", type=int, default=5000)
     a = ap.parse_args()
     js = json.loads((HERE / f"results/joint_{a.tag}.json").read_text())

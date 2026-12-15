@@ -41,7 +41,7 @@ C_KMS = 2.99792458e5
 P, T_MAXV = 227.5494, 2455427.51
 LAM = np.linspace(846.0, 870.0, 961)                       # RVS epoch-spectrum sampling [nm, vacuum]
 CA = (850.035, 854.444, 866.452)                           # Ca II triplet
-PASCHEN_NI = (846.96, 859.84, 862.92, 868.27)              # P17, P14, N I (possible weak emission)
+PASCHEN_NI = (846.96, 860.08, 863.16, 868.27)              # P17, P14, N I (possible weak emission); vacuum wavelengths
 DECOMPS = {   # tag: label
     "bb_E0.10": "Baseline: giant family (free colour) + blackbody + nebular + lines",
     "bb_E0.08": "Baseline at E(B-V) = 0.08",
@@ -72,7 +72,7 @@ def load_rest():
     r = pd.read_parquet(HERE / "data/RvsEpochParametersSingle.parquet")
     m = s.merge(r[["transit_id", "radial_velocity", "rv_validity_flag", "grvs_mag"]], on="transit_id", how="left")
     m = m[~m.is_contaminated].reset_index(drop=True)
-    js = json.loads((HERE / "results/joint_xpfix_badrift4_fdxp.json").read_text())
+    js = json.loads((HERE / "results/joint_xpfix_badrift5_fdxp_q.json").read_text())
     K, gam = js["best_fit"]["K"], js["best_fit"]["gamma0"]
     jd = 2455197.5 + m.obs_time_rv.values
     rv = np.where(m.rv_validity_flag.fillna(False), m.radial_velocity.astype(float),

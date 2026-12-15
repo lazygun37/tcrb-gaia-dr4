@@ -40,6 +40,9 @@ VARIANTS = {  # name: (fix_P, chrom order, fov terms, per-FoV drift order)
     # adopted post-freeze model: per-FoV offsets + 4th-order drift of the FoV difference (basic-angle type)
     "ba4_Pfix": (P_LIT, -1, "floors", "ba4"),
     "ba4_Pfree": (None, -1, "floors", "ba4"),
+    # adopted since 15 Dec 2026 (revision): 5th-order drift of the FoV difference (BIC-preferred for T CrB)
+    "ba5_Pfix": (P_LIT, -1, "floors", "ba5"),
+    "ba5_Pfree": (None, -1, "floors", "ba5"),
 }
 # joint_fit.Model.start() and joint_fit.best_fit() carry T CrB-specific starting values (P = 227.55 d, K = 24.2 km/s,
 # gamma = -28 km/s, Omega in {173, 353}); for EG And we start near its published orbit and scan Omega fully.

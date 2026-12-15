@@ -1,8 +1,9 @@
 """Tests of the post-freeze systematic model (6 Dec 2026): XP colour term fixed + per-FoV along-scan drift.
 
-Model (as joint_fit.py --chrom-xp ... --xp-zero 0.030 --ba-drift 4): the chromatic shift is fixed at Gaia's colour
+Model (as joint_fit.py --chrom-xp ... --xp-zero 0.030 --ba-drift 5): the chromatic shift is fixed at Gaia's colour
 factor x (nu_used - nu_XP,k), with no free parameter; each field of view has its own constant along-scan offset, and
-their difference drifts as a 4th-order polynomial in time (basic-angle type): P, F, (P - F) tau^k, k = 1..4.
+their difference drifts as a 5th-order polynomial in time (basic-angle type): P, F, (P - F) tau^k, k = 1..5
+(4th order until 15 Dec 2026).
 This is a fast linear version (fixed P, circular orbit,
 Thiele-Innes constants linear, one fitted noise floor), as chrom_tests.py was for the frozen colour-factor model.
 
@@ -28,8 +29,8 @@ import chrom_tests as CT  # noqa: E402
 from dr4triples.dayzero.epochfit import fit_jitter, thiele_innes_to_campbell, wls  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
-BASE = "xpfix_badrift4_fdxp"
-DRIFT = "ba4"            # adopted drift model; an int N means a per-FoV polynomial of order N
+BASE = "xpfix_badrift5_fdxp_q"
+DRIFT = "ba5"            # adopted drift model (BA4 until 15 Dec 2026); an int N means a per-FoV polynomial of order N
 NU_USED, XP_ZERO = 1.3305, 0.030
 
 

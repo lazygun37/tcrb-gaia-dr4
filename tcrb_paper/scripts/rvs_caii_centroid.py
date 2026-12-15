@@ -19,7 +19,7 @@ P, T_MAXV = 227.5494, 2455427.51
 
 
 def main():
-    js = json.loads((HERE / "results/joint_xpfix_badrift4_fdxp.json").read_text())
+    js = json.loads((HERE / "results/joint_xpfix_badrift5_fdxp_q.json").read_text())
     K, gam = js["best_fit"]["K"], js["best_fit"]["gamma0"]
     z = np.load(HERE / "results/rvs_caii_profiles.npz")
     d = pd.read_csv(HERE / "results/rvs_caii_epochs.csv")
@@ -43,6 +43,31 @@ def main():
         out[f"q={q}"] = {"n": int(len(s)), "spearman": float(spearmanr(x, y)[0]), "p": float(spearmanr(x, y)[1]),
                          "slope": float(k[0]), "offset": float(k[1])}
     out["giant_velocity_only_spearman"] = float(spearmanr(-vrg[s.index], s.centroid_kms)[0])
+    # Revision (15 Dec 2026, after an external audit): in the giant's frame, gas at rest in the binary frame moves as
+    # -(v_RG - gamma) and gas moving with the WD as -(1+q)(v_RG - gamma), so the rank correlation above cannot tell
+    # them apart. Decisive test: in the barycentric frame (relative to gamma), fit centroid = a + b (v_WD - gamma),
+    # v_WD - gamma = -q (v_RG - gamma). b = 1: moves with the WD; b = 0: at rest; b = -1/q: moves with the giant.
+    # Epochs come in bursts of a few days, so they are not independent: also fit the per-burst means.
+    q = 0.72
+    cb = s.centroid_kms.values + vrg[s.index]                         # barycentric centroid relative to gamma
+    vwd = -q * vrg[s.index]
+    burst = np.cumsum(np.r_[0, np.diff(s.jd.values) > 5])            # new burst after a gap of > 5 d
+    bd = pd.DataFrame({"burst": burst, "cb": cb, "vwd": vwd}).groupby("burst").mean()
+
+    def slope(x, y, nboot=4000, seed=3):
+        b = np.polyfit(x, y, 1)[0]
+        rng = np.random.default_rng(seed)
+        bs = [np.polyfit(x[i], y[i], 1)[0] for i in (rng.integers(0, len(x), len(x)) for _ in range(nboot))]
+        return float(b), [float(v) for v in np.percentile(bs, [16, 84])]
+
+    be, be_ci = slope(vwd, cb)
+    bb, bb_ci = slope(bd.vwd.values, bd.cb.values)
+    out["barycentric_q0.72"] = {
+        "epochs": {"n": int(len(s)), "spearman": float(spearmanr(vwd, cb)[0]), "p": float(spearmanr(vwd, cb)[1]),
+                   "slope": be, "slope_16_84": be_ci},
+        "bursts": {"n": int(len(bd)), "spearman": float(spearmanr(bd.vwd, bd.cb)[0]),
+                   "p": float(spearmanr(bd.vwd, bd.cb)[1]), "slope": bb, "slope_16_84": bb_ci},
+        "expected_slope": {"with_WD": 1.0, "at_rest": 0.0, "with_giant": -1 / q}}
     out["2017-09-29"] = s[s.date == "2017-09-29"][["centroid_kms", "v_wd_rel_q0.72"]].round(1).to_dict("records")
     d.to_csv(HERE / "results/rvs_caii_epochs.csv", index=False)
     (HERE / "results/rvs_caii_centroid.json").write_text(json.dumps(out, indent=1))

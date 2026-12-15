@@ -7,7 +7,7 @@ nu_eff_used, the AGIS term mis-corrects by a(FoV, t) x (nu_true - nu_used), roug
 transit. Likewise the magnitude terms (effects 6-8) are evaluated at a fixed G.
 
 Fast linear model (fixed P; orbit, 5 astrometric parameters, one fitted noise floor), XP chromatic shift removed.
-Alternatives to the BA4 drift are compared by chi2 at a common floor (that of BA4).
+Alternatives to the adopted drift (BA5; BA4 until 15 Dec 2026) are compared by chi2 at a common floor (that of the adopted drift).
 
     PYTHONPATH=. python tcrb_paper/scripts/fov_mechanism_test.py
 """
@@ -43,17 +43,17 @@ def main():
     tau = (tr.jd.values - CT.T_ASTROM) / 365.25
     P_, F_ = (~tr.fov.values).astype(float), tr.fov.values.astype(float)
     base = CT.design(tr, -1)
-    ba4 = D.drift_cols(tr, "ba4")
+    ba4 = D.drift_cols(tr, D.DRIFT)            # the adopted drift (BA5 since 15 Dec 2026)
     models = {
         "offsets only": [P_, F_],
-        "BA4 (offsets + 4th-order FoV-difference drift)": ba4,
+        f"adopted drift ({D.DRIFT.upper()}: offsets + FoV-difference polynomial)": ba4,
         "offsets + per-FoV colour coefficient x (nu_true - nu_used)": [P_, F_, P_ * dnu, F_ * dnu],
         "  ... + coefficients linear in time": [P_, F_, P_ * dnu, F_ * dnu, P_ * dnu * tau, F_ * dnu * tau],
         "offsets + per-FoV magnitude coefficient x (G - <G>)": [P_, F_, P_ * dG, F_ * dG],
         "  ... + coefficients linear in time ": [P_, F_, P_ * dG, F_ * dG, P_ * dG * tau, F_ * dG * tau],
         "offsets + colour and magnitude terms": [P_, F_, P_ * dnu, F_ * dnu, P_ * dG, F_ * dG],
-        "BA4 + per-FoV colour coefficients": ba4 + [P_ * dnu, F_ * dnu],
-        "BA4 + per-FoV magnitude coefficients": ba4 + [P_ * dG, F_ * dG],
+        f"{D.DRIFT.upper()} + per-FoV colour coefficients": ba4 + [P_ * dnu, F_ * dnu],
+        f"{D.DRIFT.upper()} + per-FoV magnitude coefficients": ba4 + [P_ * dG, F_ * dG],
     }
     mask = np.ones(len(w), bool)
     Xb = np.column_stack([base] + ba4)

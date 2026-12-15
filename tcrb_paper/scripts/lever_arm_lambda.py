@@ -13,7 +13,7 @@ tr,_,_=load(None); fh=tr[['transit_id']].merge(x[['transit_id','f_hot']],on='tra
 fmean=float(np.nanmean(fh)); print('mean f_hot over astrometric transits %.3f'%fmean)
 q=lambda v: np.percentile(v,[16,50,84]).round(2)
 import json
-BASE='xpfix_badrift4_fdxp'
+BASE='xpfix_badrift5_fdxp_q'
 ds=json.load(open(f'tcrb_paper/results/derived_summary_{BASE}.json'))
 MWD={m: ds[f'M_WD_for_M_RG_{m}'][0] for m in (0.69,0.93,1.12)}
 for tag in (BASE,'xpfix_badrift3_fdxp','xpfix_badrift5_fdxp','xpfix_aldrift2_fdxp','xpfix_aldrift4_fdxp'):

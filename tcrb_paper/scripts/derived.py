@@ -7,7 +7,7 @@
   from its response to f_hot, compared with the value expected if all the hot light came from the WD
 - M_WD for assumed giant masses, and the giant mass needed for M_WD = 1.37 Msun
 
-    python tcrb_paper/scripts/derived.py [--tag xpfix_badrift4_fdxp] [--fhot 0.202 --fhot-err 0.020]
+    python tcrb_paper/scripts/derived.py [--tag xpfix_badrift5_fdxp_q] [--fhot 0.202 --fhot-err 0.020]
 """
 import argparse
 import json
@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.optimize import brentq
+from scipy.stats import norm
 
 HERE = Path(__file__).resolve().parents[1]
 # DR4 tentative parallax bias for T CrB (gaia_source.tentative_parallax_bias; Lindegren et al. 2026):
@@ -30,7 +31,7 @@ def pc(x):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="xpfix_badrift4_fdxp")
+    ap.add_argument("--tag", default="xpfix_badrift5_fdxp_q")
     # XP blackbody baseline (xp_physfit.py --disc-mode bb, E(B-V) = 0.10): f_hot and its split are read from
     # results/xp_hotfrac_<xp-tag>.json; the error is dominated by giant-to-giant template differences
     # (giant_systematics.py) plus reddening
@@ -92,7 +93,11 @@ def main():
         s2 = 0.5 * np.diff(np.percentile(lam_size, [16, 84]))[0]
         w1, w2 = s1 ** -2, s2 ** -2
         lc = (w1 * np.median(lam_resp) + w2 * np.median(lam_size)) / (w1 + w2)
-        out["lambda_combined"] = [float(lc), float((w1 + w2) ** -0.5)]
+        out["lambda_combined"] = [float(lc), float((w1 + w2) ** -0.5)]   # Gaussian combination: NOT used (revision)
+        # revision (15 Dec 2026, external audit): exact posterior statements instead of Gaussian combinations
+        out["corr_lambda_size_response"] = float(np.corrcoef(lam_size, lam_resp)[0, 1])
+        out["lambda_size_minus_response"] = pc(lam_size - lam_resp)
+        out["P(lambda_size<lambda_response)"] = float(np.mean(lam_size < lam_resp))
     out["Mtot_from_xp"] = pc(sep ** 3 / P_yr ** 2)
     out["P(Mtot_from_xp>2)"] = float(np.mean(sep ** 3 / P_yr ** 2 > 2.0))
     for Mtot in (2.06, 2.28):
@@ -104,6 +109,13 @@ def main():
         mwd = np.array([brentq(lambda mm: mm ** 3 * s3[j] / (mm + Mrg) ** 2 - f[j], 0.2, 6) for j in idx])
         out[f"M_WD_for_M_RG_{Mrg}"] = pc(mwd)
         out[f"P(M_WD>1.30)_M_RG_{Mrg}"] = float(np.mean(mwd > 1.30))
+        # exact tail probability that each lambda reaches the all-WD value, sample by sample
+        lw_s = (mwd + Mrg) / mwd
+        for k, lv in (("size", lam_size), ("response", d.lam.values if "lam" in d else None)):
+            if lv is not None:
+                pt = float(np.mean(lv[idx] >= lw_s))
+                out[f"P(lambda_{k}>=lambda_WD)_M_RG_{Mrg}"] = pt
+                out[f"sigma_exact_lambda_{k}_below_WD_M_RG_{Mrg}"] = float(norm.isf(max(pt, 1 / len(idx))))
     out["M_RG_needed_for_M_WD_1.37"] = pc(np.sqrt(1.37 ** 3 * s3[idx] / f[idx]) - 1.37)
     # lambda expected if all hot light came from the WD, and the significance of each measurement against it
     for Mrg in (0.69, 0.93, 1.12):

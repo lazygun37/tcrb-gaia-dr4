@@ -40,7 +40,7 @@ def parallax_factors(jd):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="xpfix_badrift4_fdxp")
+    ap.add_argument("--tag", default="xpfix_badrift5_fdxp_q")
     a = ap.parse_args()
     js = json.loads((S.HERE / f"results/joint_{a.tag}.json").read_text())
     tr, rvd, sets = load(None)

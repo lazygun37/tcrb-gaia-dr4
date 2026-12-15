@@ -20,7 +20,7 @@ import figstyle as S  # noqa: E402
 import joint_fit as J  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
-TAG = "xpfix_badrift4_fdxp"
+TAG = "xpfix_badrift5_fdxp_q"
 yr = lambda jd: 2000 + (jd - 2451544.5) / 365.25  # noqa: E731
 
 
@@ -81,10 +81,10 @@ def main():
         bi = np.digitize(y[sel], np.arange(2014.75, 2020.26, 0.25))
         for k in np.unique(bi):
             g = bi == k
-            if g.sum() < 3:
-                continue
             mm, ee = wmean(res[sel][g], s[sel][g])
-            ax[1].errorbar(np.mean(y[sel][g]), 1e3 * mm, 1e3 * ee, fmt="o", color=col, ms=2.5, capsize=0, elinewidth=0.7)
+            sparse = g.sum() < 3                       # bins with 1-2 transits: shown as open symbols (revision)
+            ax[1].errorbar(np.mean(y[sel][g]), 1e3 * mm, 1e3 * ee, fmt="o", color=col, ms=2.5, capsize=0, elinewidth=0.7,
+                           mfc="white" if sparse else col, alpha=0.7 if sparse else 1.0)
         ax[1].plot(yr(tt), 1e3 * (off + sgn * dlt), color=col, lw=1.0, label=lab)
     ax[1].axhline(0, color="0.6", lw=0.5)
     ax[1].set_ylabel(r"along-scan residual [$\mu$as]")

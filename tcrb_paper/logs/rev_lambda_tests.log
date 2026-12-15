@@ -1,0 +1,48 @@
+real: {'lambda_best': 0.56, 'lambda_1sigma': [0.1, 0.94], 'dchi2_at_1.6': 10.217845482963924, 'dchi2_at_0': 1.3760700737791467, 'dchi2_at_1': 1.3386143619745212, 'f_hot_mean': 0.2098712139329605, 'f_hot_rms': 0.04471523673200236, 'n_f_hot_interpolated': 17}
+halves: {'f_hot_low': 0.17598217500511132, 'f_hot_high': 0.24409914325008816, 'alpha_low': [0.4838546355951225, 0.014643905672689413], 'alpha_high': [0.43800642754665337, 0.019883922080904115], 'ratio_high_low': 0.9052438383853084, 'ratio_err': 0.04939024380333777, 'pred_lam0.0': 1.0, 'pred_lam1.0': 0.917335564621555, 'pred_lam1.6': 0.8482978526615236}
+flux: {'n': 201, 'x_mean': 1.0108374083582872, 'x_rms': 0.10489336940530354, 'G_range': [8.5131196975708, 9.057602882385254], 'k_best': 0.56, 'k_1sigma': [0.22, 0.92], 'k_for_lambda1': 0.9892787818607858, 'dchi2_at_k0': 2.43560022943376, 'dchi2_at_k_lambda1': 1.2685546598706026, 'lambda_from_k_best_and_1sigma': [0.62025022978114, 0.2636572652227652, 0.943268170951466], 'k_for_lambda1.6': 1.864867123802448, 'dchi2_at_k_lambda1.6': 12.585179411583056}
+size: {
+ "a_phot_over_a_giant": 0.7524872201212633,
+ "shortfall_fraction": 0.24751277987873666,
+ "a_phot_raw_plx_over_a_giant": null,
+ "lambda_size_by_fhot": {
+  "bb_E0.10": [
+   0.20971513769536612,
+   1.1802332564007645
+  ],
+  "bb_E0.08": [
+   0.20171302614661468,
+   1.2270540212848353
+  ],
+  "bb_E0.12": [
+   0.21789224486466344,
+   1.1359412081530071
+  ],
+  "physical disc (xp_physfit_phys)": [
+   0.17564739725515405,
+   1.409145730290483
+  ]
+ },
+ "giant_systematics_keys": [
+  "n_templates",
+  "f_hot_median",
+  "f_hot_16_84",
+  "f_hot_range",
+  "f_hot_std",
+  "f_hot_rvs_weighted",
+  "f_hot_rvs_weighted_sd",
+  "T_bb_range",
+  "R_proj_range",
+  "family_mean",
+  "templates"
+ ],
+ "f_hot_needed_for_lambda1.0": 0.24751277987873666,
+ "f_hot_needed_for_lambda1.6": 0.1546954874242104,
+ "f_hot_needed_for_lambda1.72": 0.1439027789992655,
+ "shortfall_fraction_no_zeropoint": 0.20755520540733607,
+ "lambda_size_no_zeropoint": 0.9897006371987911
+}
+inject lambda=0.0: recovered median 0.00 [-0.60, 0.48]
+inject lambda=0.5: recovered median 0.56 [0.06, 0.94]
+inject lambda=1.0: recovered median 1.04 [0.58, 1.34]
+inject lambda=1.6: recovered median 1.61 [1.30, 1.82]

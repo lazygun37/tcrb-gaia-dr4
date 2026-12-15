@@ -1376,3 +1376,44 @@ of the adopted model (XP shift, BA4, per-FoV floors, P fixed). It reproduces the
   nova with an 80-yr cycle, which needs M_WD ≳ 1.2.
 - So the WD exclusion does not hinge on q within plausible masses. Its strength is set by the λ errors (2–3σ for
   each T CrB estimate), not by q.
+
+## ADOPTED: revision after an external audit (15 Dec 2026, after submission)
+
+An independent audit of the released repository (another AI system, commissioned by CK) raised six analytical points.
+Each was re-checked here; the paper (Overleaf) and `CHANGES_SINCE_FREEZE.md` record what changed.
+
+**Baseline tag `xpfix_badrift5_fdxp_q`:**
+`joint_fit.py --fix-P 227.5494 --fd-xp results/xp_hotfrac_bb_E0.10.csv --fov-floors --free-lambda
+ --chrom-xp results/nu_eff_xp_bb_E0.10.csv --xp-zero 0.030 --ba-drift 5 --nsteps 8000` (201 transits; see below).
+- i 64.6 (+1.6/-1.7); alpha 0.464 +- 0.016 mas; Omega 357.5 +- 1.2; lambda_resp 0.55 (+0.38/-0.48).
+- Parallax 1.045 raw, 1.101 +- 0.015 corrected; d = 908 +- 12 pc; 0.073 +- 0.024 mas (3.0 sigma) below the catalogue.
+- f/sin^3 i = 0.454; M_WD = 1.16 / 1.32 / 1.44; M_RG for M_WD = 1.37: 1.01 +- 0.05. Floors 0.052 / 0.066 mas.
+
+1. **Gate-10 transit 2015.40 (tid 31823143558222120).** Leave-one-out over all 202 transits (best fits from the
+   old optimum): removing it raises lnL by 12.3 (next 2.0) and moves i by -1.30 deg (next 0.51; rms 0.15). Only
+   gate-10 transit. Its colour factor (-2.7) and missing BP are NOT unusual (cf spans -5.8..+4.4; 72 transits lack BP;
+   every transit has gate changes). Excluded by default in `joint_fit.load()` (EXCLUDE_TRANSITS) and in
+   `chrom_tests.load_tcrb()`; `--keep-all-transits` restores 202. Scatter-weighted errors (max(sig, sig_scatter))
+   only partly down-weight it (i 65.6 with it, 64.8 without).
+2. **Drift model by BIC/AIC from the maximum likelihood** (`results/rev_model_comparison.json`; all 201 transits):
+   dBIC rel. BA4: per-FoV quadratic +65.1, cubic +29.6, quartic +16.2; BA3 +17.6; BA5 -5.1; BA6 +0.2.
+   AIC also prefers BA5 (-8.7). The old "marg" column (flat-prior marginal likelihood, logp_best) is not a valid
+   model-comparison criterion. Spread across the six alternatives: i 64.7-66.4, alpha 0.464-0.471,
+   lambda_size 1.11-1.21, lambda_resp 0.31-0.96. Fixed lambda: i 64.1.
+3. **lambda (derived.py):** exact posterior tail probabilities (sample by sample against lambda_WD).
+   Old chain reproduces the audit: corr(size, resp) 0.156; P(size < resp) 0.025; size 2.02/2.34/2.65 sigma.
+   New: lambda_size 1.18 (+0.21/-0.19), P(>= WD) 4.5/1.7/0.9 % (1.7-2.4 sigma); lambda_resp: P < 0.03 %;
+   size - resp = 0.64 (+0.50/-0.41), corr 0.13. The Gaussian combination is no longer used.
+4. **Ca II (rvs_caii_centroid.py):** giant-frame rank correlation cannot separate gas at rest (moves as -v_RG in the
+   giant frame) from gas moving with the WD. Barycentric: epochs rho 0.69 (n 40); bursts (gap > 5 d) rho 0.68,
+   p = 0.015 (n 12), slope 1.84 (16-84: 1.35-2.42); expected 1 (WD), 0 (at rest), -1.39 (giant).
+5. **UV error scaling (uv_reddening.py --err-scale):** 1.25 / 2.5 / 4 -> 22 / 25 / 28 accepted fits, medians
+   0.102 / 0.101 / 0.100 (visits weighted equally 0.116 / 0.102 / 0.104).
+6. **Parallax zero point:** ESA's calcZ (A48_CY31) for T CrB gives Z = -0.0558 mas, formal eZ = 0.0016 mas;
+   modelling errors (not included) are "considerable" per its documentation. Not propagated; stated in a footnote.
+7. **Minor:** Omega/omega wrap periodically (no walls); lambda lower bound -4; gaiaxpy paths from the package;
+   rvs_veiling P14/N I masks now in vacuum (no pixel changed: beta 1.074 unchanged; the audit's 1.13 does not
+   reproduce); fig_systematics shows bins with < 3 transits as open symbols; DR4_CATALOGUE_CHECK.md V745 Sco fix.
+8. **Fast-model tests with BA5 (drift_tests.py):** drift dchi2 434 (7 terms); fixed XP shift dchi2 88; free cf
+   quadratic 11.8 for 3 (p = 0.008, di +1.2); phase harmonics 6.4 for 2 (p = 0.04) and 6.5 for 4 (p = 0.17),
+   di +0.15/+0.25. Injection: with the FoV terms, i bias -0.1..-0.5 deg independent of k; without, -0.7..-1.0 for k = 1-2.

@@ -75,7 +75,7 @@ This was done by a sub-agent on 3 Dec 2026; its working copies are in the sessio
 - **ESA DR4 pages:** release pages, 20 DR4 story pages, image galleries. Nothing.
 - **DPAC/Gaia Collaboration DR4 papers on arXiv:** full text of about 30 papers (2612.026xx–2612.04xxx plus earlier DR4 papers), including the epoch RVS/RV paper (2612.04042), the RV time-series statistics paper (2612.02866), the variability classification paper (2612.02893) and Merc et al. on symbiotic candidates (2612.03528). None mentions T CrB.
 - **Not yet checkable:** DPAC papers announced on the DR4 papers page but not yet on arXiv. The most relevant is "Single-lined spectroscopic binaries and multiple systems" (combined astrometric + spectroscopic orbits). The others are "Astrometric binaries", "Processing of emission-line stars", "Long-period variables" and "Content and properties". Their pipelines' documentation chapters don't mention T CrB, and the catalogue has no NSS solution for it, so these papers are unlikely to feature it, but this is unverified.
-- **Non-DPAC papers:** no DR4-based T CrB paper on arXiv as of 3 Dec 2026. The latest T CrB papers (2610.37414, 2609.28191, 2609.06201) predate DR4.
+- **Non-DPAC papers:** no DR4-based T CrB paper on arXiv as of 3 Dec 2026. The latest T CrB papers (2609.28191, 2609.06201) predate DR4. (2610.37414, listed here originally, is about V745 Sco, not T CrB; corrected 15 Dec 2026.)
 
 ## Implications for the paper
 
