@@ -31,7 +31,7 @@ def controls(js):
     a, b = v["fits"]["xp"], v["fits"]["xp+drift"]
     dchi = v["comparisons"]["xp+drift vs xp"]["dchi2"]
     dn = v["within_transit_dnu"]
-    t = (f"  T CrB$^a$ & 8.78 & 2.31 & 202 & {a['alpha']:.3f} & {b['alpha']:.3f} & {a['floor']:.3f} & {b['floor']:.3f} & "
+    t = (f"  T CrB$^a$ & 8.78 & 2.31 & 201 & {a['alpha']:.3f} & {b['alpha']:.3f} & {a['floor']:.3f} & {b['floor']:.3f} & "
          f"{dchi:.0f} & {v['drift_rms_uas']:.0f} & "
          f"{pmf(1e3 * dn[0], 1e3 * dn[1], 1)} \\\\")
     lines = [r"\begin{table*}",
@@ -39,7 +39,7 @@ def controls(js):
              r"  share its scanning law, fitted with the fast linear version of our model (fixed period; orbit, five",
              r"  astrometric parameters and a noise floor), without and with the field-of-view terms (an along-scan offset for",
              r"  each field of view and a 5th-order drift of their difference, $\Delta(\tau)$). $\alpha$ is the (spurious)",
-             r"  photocentre semi-major axis and $s$ the fitted noise floor; $\Delta\chi^2$ is the improvement from the six terms at",
+             r"  photocentre semi-major axis and $s$ the fitted noise floor; $\Delta\chi^2$ is the improvement from the seven terms at",
              r"  fixed noise floor, and rms is the rms of the fitted field-of-view",
              r"  terms about their means over the transits. $\Delta\nu_{\rm eff}$ is the chromatic error measured within the transits, from",
              r"  the slope of the CCD centroids against \texttt{colour\_factor\_al} (independent of all fitted terms).",

@@ -51,7 +51,9 @@ def main():
     q = 0.72
     cb = s.centroid_kms.values + vrg[s.index]                         # barycentric centroid relative to gamma
     vwd = -q * vrg[s.index]
-    burst = np.cumsum(np.r_[0, np.diff(s.jd.values) > 5])            # new burst after a gap of > 5 d
+    o = np.argsort(s.jd.values)                                       # epochs are not time-ordered in the table
+    burst = np.empty(len(o), int)
+    burst[o] = np.cumsum(np.r_[0, np.diff(s.jd.values[o]) > 5])            # new burst after a gap of > 5 d
     bd = pd.DataFrame({"burst": burst, "cb": cb, "vwd": vwd}).groupby("burst").mean()
 
     def slope(x, y, nboot=4000, seed=3):

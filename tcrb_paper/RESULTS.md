@@ -1417,3 +1417,21 @@ Each was re-checked here; the paper (Overleaf) and `CHANGES_SINCE_FREEZE.md` rec
 8. **Fast-model tests with BA5 (drift_tests.py):** drift dchi2 434 (7 terms); fixed XP shift dchi2 88; free cf
    quadratic 11.8 for 3 (p = 0.008, di +1.2); phase harmonics 6.4 for 2 (p = 0.04) and 6.5 for 4 (p = 0.17),
    di +0.15/+0.25. Injection: with the FoV terms, i bias -0.1..-0.5 deg independent of k; without, -0.7..-1.0 for k = 1-2.
+
+
+## Referee revision (28 Dec 2026)
+
+Work done for the revision; see `overleaf/CHANGES_SINCE_FREEZE.md` for the text changes.
+
+- **Masses from the CHARA diameter** (`giant_radius.py`). theta = 2 varpi a_RG (1+q) r_L(q) for a Roche-filling giant; per-epoch
+  correction of the limb-darkened-disc diameters of Norris et al. (2026) from simulated visibilities at our i and Omega (1.04-1.10 near
+  quadrature, 0.98 near conjunction). H band: theta_vol = 0.677 +- 0.04 mas, R = 66 +- 4 Rsun, M_RG = 0.74 (+0.13/-0.12),
+  M_WD = 1.19 (+0.10/-0.09), P(M_WD > 1.35) = 5 per cent. K band 2023: 0.99, 1.36. Hour angles of the observations are assumed.
+- **Light centre of the distorted giant** (`giant_photocentre.py`): di = +0.5 to +0.6 deg (T ~ g^0.08), +0.2 (g^0.25); d(lambda_size) < 0.1.
+- **Inclination robustness** (`inclination_robustness.py`): FoVs alone 67.2 / 65.0; halves 63.8 / 65.7; one year out 63.7-66.3; visit
+  bootstrap +2.1/-2.3; injecting per-FoV cubic/quartic drifts biases the baseline fit by -1.4 to -1.5 deg (-0.3 with its own shape). Adopted syst. +-1.5 deg.
+- **Jumps at decontaminations/refocus** (`drift_steps.py`; El-Badry et al. 2026, OpenOrbit App. C): i = 64.9-65.4 deg, all worse than the
+  polynomial (dBIC >= 19); jumps on top of poly5: -214 +- 90, -1 +- 67, -116 +- 83 uas (dchi2 = 7.4 for 3).
+- **Ca II** (`caii_phase.py`, `fig_caii.py`): bursts were mis-grouped because the epochs were not time-sorted (fixed also in
+  `rvs_caii_centroid.py`); free phase: maximum at 0.85 +- 0.03, i.e. it lags the WD by 0.10 +- 0.03.
+- **CCD selection** (`ccd_selection_test.py`) rerun with the current baseline: di = -0.4 deg, lambda_response 0.54 -> 1.04.

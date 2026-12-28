@@ -2,7 +2,8 @@
 
 AGIS rejects CCD observations (and whole transits) as outliers against a single-star model, which could
 preferentially remove data where the orbital displacement is large. We rebuild the per-transit abscissae with
-three CCD selections and refit the baseline joint model (fixP_chrom2_fdxp_fov) to each:
+three CCD selections and refit the baseline joint model (since 28 Dec 2026: xpfix_badrift5_fdxp_q, i.e. fixed XP
+chromatic shift, 5th-order field-of-view drift, free lambda, gate-10 transit excluded) to each:
 
   agis      CCDs with used_by_agis_al (the baseline; 202 transits)
   af_valid  all AF CCDs (not the sky mapper) with a finite centroid and error, in the same 202 transits
@@ -29,7 +30,9 @@ import joint_fit as J  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
 RA, DEC = 239.875652, 25.920229
-FD_XP = str(HERE / "results/xp_hotfrac_baseline.csv")
+FD_XP = str(HERE / "results/xp_hotfrac_bb_E0.10.csv")
+NU_XP = str(HERE / "results/nu_eff_xp_bb_E0.10.csv")
+BASE = dict(fix_P=227.5494, fd_xp=FD_XP, fov_floors=True, free_lambda=True, chrom_xp=NU_XP, xp_zero=0.03, ba_drift=5)
 
 
 def selection(ea, mode):
@@ -53,9 +56,9 @@ def selection(ea, mode):
 
 def run(tr, nsteps, rng_seed=42):
     cf = tr.cf.values
-    J.colour_factor = lambda t: cf          # colour factors from the same CCD selection
+    J.colour_factor = lambda t, weighted=False: cf          # colour factors from the same CCD selection
     rvd = J.load(None)[1]
-    m = J.Model(tr, rvd, 1, fix_P=227.5494, chrom=2, fd_xp=FD_XP, fov_offset=True, fov_floors=True)
+    m = J.Model(tr, rvd, 1, **BASE)
     bf = J.best_fit(m)
     out = {"n_transits": int(len(tr)), "best_fit": {k: float(v) for k, v in m.unpack(bf.x).items()}}
     if nsteps:
@@ -65,7 +68,7 @@ def run(tr, nsteps, rng_seed=42):
         s.run_mcmc(p0, nsteps, progress=False)
         chain = s.get_chain(discard=nsteps // 3, thin=10, flat=True)
         dv = J.derived(m, chain)
-        out["posterior"] = {k: J.pc(v) for k, v in dv.items() if k in ("alpha_mas", "i_deg", "Omega_deg", "plx_mas",
+        out["posterior"] = {k: J.pc(v) for k, v in dv.items() if k in ("alpha_mas", "lam", "i_deg", "Omega_deg", "plx_mas",
                                                                        "K_kms", "s_ast_mas", "s_ast1_mas")}
     return m, out
 
@@ -78,6 +81,7 @@ def main():
     res, trs = {}, {}
     for mode in ("agis", "af_valid", "all", "all_clean"):
         tr = CT.transits(selection(ea, mode), RA, DEC)
+        tr = tr[~tr.transit_id.isin(list(J.EXCLUDE_TRANSITS))].reset_index(drop=True)
         trs[mode] = tr
         m, out = run(tr, 0 if mode == "all" else a.nsteps)
         res[mode] = out
@@ -87,9 +91,9 @@ def main():
     m, _ = run(trs["agis"], 0)
     base = res["agis"]["best_fit"]
     added = trs["all"][~trs["all"].transit_id.isin(trs["agis"].transit_id)]
-    J.colour_factor = lambda t: added.cf.values
+    J.colour_factor = lambda t, weighted=False: added.cf.values
     rvd = J.load(None)[1]
-    ma = J.Model(added, rvd, 1, fix_P=227.5494, chrom=2, fd_xp=FD_XP, fov_offset=True, fov_floors=True)
+    ma = J.Model(added, rvd, 1, **BASE)
     coef = m.lin5(base)[0]
     resid = ma.w - ma.orbit_w(base) - ma.X5 @ coef
     sig = np.sqrt(ma.sig ** 2 + ma.floor2(base))

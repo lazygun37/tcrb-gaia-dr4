@@ -29,7 +29,7 @@ from joint_fit import AU_KM, T_ASTROM, T_REF, Model, load, model_from_json  # no
 from dr4triples.dayzero.epochfit import campbell_to_thiele_innes  # noqa: E402
 
 RA, DEC = np.radians(239.8757), np.radians(25.9202)
-R_GIANT_AU = 63.5 * 0.00465047          # Hinkle+25 R = 63.5 Rsun
+R_GIANT_AU = 66.0 * 0.00465047          # volume radius from the CHARA H-band diameter (giant_radius.py)
 
 
 def parallax_factors(jd):
@@ -150,7 +150,7 @@ def main():
     # giant's angular size, drawn at the southern end of its orbit
     jmax = np.argmin(gy)
     axb.add_patch(Circle((gx[jmax], gy[jmax]), R_GIANT_AU * plx, fill=False, ls=":", lw=0.6, color=S.C["giant"]))
-    axb.annotate("giant's radius\n($R=63.5\\,R_\\odot$)", (gx[jmax] - 1.05 * R_GIANT_AU * plx, gy[jmax]), fontsize=6,
+    axb.annotate("giant's radius\n($R=66\\,R_\\odot$)", (gx[jmax] - 1.05 * R_GIANT_AU * plx, gy[jmax]), fontsize=6,
                  color=S.C["giant"], ha="left", va="center")
     # direction of motion
     j = 100
